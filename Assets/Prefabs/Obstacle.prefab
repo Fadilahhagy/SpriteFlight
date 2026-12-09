@@ -183,8 +183,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxSpinSpeed: 10
-  minSize: 0.5
-  maxSize: 2
+  minSize: 3
+  maxSize: 6
   minSpeed: 50
   maxSpeed: 150
   bounceEffecPrefab: {fileID: 798318319452989836, guid: e0e2879e95a0ca14bbecae3251599ffd, type: 3}

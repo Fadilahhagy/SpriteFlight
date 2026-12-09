@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
     private float score = 0f;
 
     public float scoreMultiplier = 10f;
-    public float maxSpeed = 5f;
+    public float maxSpeed = 7f;
     public float thrustForce = 3f;
     public int highScore = 0;
 
@@ -20,8 +20,11 @@ public class PlayerController : MonoBehaviour
     private Button restartButton;
 
     public GameObject explosionEffect;
+    public AudioClip boostSfx;
+    public AudioClip explodeSfx;
 
     Rigidbody2D rb;
+    AudioSource audioSource;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,6 +40,8 @@ public class PlayerController : MonoBehaviour
 
         highScore = PlayerPrefs.GetInt("HighScore", 0);
         highScoreText.text = "High Score:" + highScore;
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -74,15 +79,32 @@ public class PlayerController : MonoBehaviour
             {
                 rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
             }
+
+            if (audioSource.time >= 9.0f)
+            {
+                audioSource.time = 2.5f;
+            }
+        }
+
+        if (rb.linearVelocity.sqrMagnitude > 0.01f) 
+        {
+            rb.AddForce(rb.linearVelocity.normalized * 0.6f * Time.deltaTime, ForceMode2D.Impulse);
+        }
+
+        if (rb.linearVelocity.magnitude > maxSpeed) 
+        {
+            rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
         }
 
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             boosterFlame.SetActive(true);
+            audioSource.Play();
         }
         else if (Mouse.current.rightButton.wasReleasedThisFrame)
         {
             boosterFlame.SetActive(false);
+            audioSource.Stop();
         }
     }
 
