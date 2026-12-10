@@ -415,6 +415,7 @@ GameObject:
   m_Component:
   - component: {fileID: 354728327}
   - component: {fileID: 354728326}
+  - component: {fileID: 354728328}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -456,6 +457,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &354728328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354728325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a314cd3056270fe4794bf6a3cee9aead, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiDocument: {fileID: 0}
 --- !u!1 &366779785
 GameObject:
   m_ObjectHideFlags: 0
@@ -580,6 +594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a634552aa8646942a86ee1bc0ce9c25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pauseMenu: {fileID: 354728328}
   scoreMultiplier: 10
   maxSpeed: 5
   thrustForce: 10
@@ -589,6 +604,7 @@ MonoBehaviour:
   explosionEffect: {fileID: 798318319452989836, guid: 7f41b641284f3954dac6089cf3aa4b37, type: 3}
   boostSfx: {fileID: 8300000, guid: b08ca67c9d678b543b0320497730bdbe, type: 3}
   explodeSfx: {fileID: 8300000, guid: df6b9c9fb98c9bd4592a72a897dcf80c, type: 3}
+  borderObject: {fileID: 1145312553}
 --- !u!82 &438571429
 AudioSource:
   m_ObjectHideFlags: 0
