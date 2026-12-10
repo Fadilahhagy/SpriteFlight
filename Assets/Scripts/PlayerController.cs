@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -5,23 +6,24 @@ using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] PauseMenu pauseMenu;
     private float elapsedTime = 0f;
     private float score = 0f;
 
     public float scoreMultiplier = 10f;
-    public float maxSpeed = 7f;
-    public float thrustForce = 3f;
+    public float maxSpeed = 8f;
+    public float thrustForce = 4f;
     public int highScore = 0;
 
     public GameObject boosterFlame;
     public UIDocument uiDocument;
     private Label scoreText;
     private Label highScoreText;
-    private Button restartButton;
 
     public GameObject explosionEffect;
     public AudioClip boostSfx;
     public AudioClip explodeSfx;
+    public GameObject borderObject;
 
     Rigidbody2D rb;
     AudioSource audioSource;
@@ -34,10 +36,6 @@ public class PlayerController : MonoBehaviour
         scoreText = uiDocument.rootVisualElement.Q<Label>("ScoreLabel");
         highScoreText = uiDocument.rootVisualElement.Q<Label>("HighScoreLabel");
 
-        restartButton = uiDocument.rootVisualElement.Q<Button>("RestartButton");
-        restartButton.style.display = DisplayStyle.None;
-        restartButton.clicked += ReloadScene;
-
         highScore = PlayerPrefs.GetInt("HighScore", 0);
         highScoreText.text = "High Score:" + highScore;
 
@@ -49,6 +47,7 @@ public class PlayerController : MonoBehaviour
     {
         UpdateScore();
         MovePlayer();
+        BlinkText(highScoreText, 2f);
     }
 
     void UpdateScore() {
@@ -65,46 +64,68 @@ public class PlayerController : MonoBehaviour
     }
 
     void MovePlayer() {
-        if (Mouse.current.rightButton.isPressed)
-        {
-            // Calculate mouse direction
-            Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
-            Vector2 direction = (mousePos - transform.position).normalized;
 
-            // Move player in direction of mouse
-            transform.up = direction;
-            rb.AddForce(direction * thrustForce);
+        if (Time.timeScale == 0f)
+        {
+            if (audioSource.isPlaying) audioSource.Stop();
+            return;
+        }
+
+        if (Mouse.current != null)
+        {
+            if (Mouse.current.rightButton.isPressed)
+            {
+                if (!boosterFlame.activeSelf) boosterFlame.SetActive(true);
+                if (!audioSource.isPlaying)
+                {
+                    audioSource.UnPause();
+                    if (!audioSource.isPlaying) audioSource.Play();
+                }
+
+                // Calculate mouse direction
+                Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
+                Vector2 direction = (mousePos - transform.position).normalized;
+
+                // Move player in direction of mouse
+                transform.up = direction;
+                rb.AddForce(direction * thrustForce);
+
+                if (rb.linearVelocity.magnitude > maxSpeed)
+                {
+                    rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
+                }
+
+                if (audioSource.time >= 9.0f)
+                {
+                    audioSource.time = 2.5f;
+                }
+            }
+            else 
+            {
+                if (boosterFlame.activeSelf) boosterFlame.SetActive(false);
+                if (audioSource.isPlaying) audioSource.Stop();
+            }
+
+            if (rb.linearVelocity.sqrMagnitude > 0.01f)
+            {
+                rb.AddForce(rb.linearVelocity.normalized * 0.8f * Time.deltaTime, ForceMode2D.Impulse);
+            }
 
             if (rb.linearVelocity.magnitude > maxSpeed)
             {
                 rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
             }
 
-            if (audioSource.time >= 9.0f)
+            if (Mouse.current.rightButton.wasPressedThisFrame)
             {
-                audioSource.time = 2.5f;
+                boosterFlame.SetActive(true);
+                audioSource.Play();
             }
-        }
-
-        if (rb.linearVelocity.sqrMagnitude > 0.01f) 
-        {
-            rb.AddForce(rb.linearVelocity.normalized * 0.6f * Time.deltaTime, ForceMode2D.Impulse);
-        }
-
-        if (rb.linearVelocity.magnitude > maxSpeed) 
-        {
-            rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
-        }
-
-        if (Mouse.current.rightButton.wasPressedThisFrame)
-        {
-            boosterFlame.SetActive(true);
-            audioSource.Play();
-        }
-        else if (Mouse.current.rightButton.wasReleasedThisFrame)
-        {
-            boosterFlame.SetActive(false);
-            audioSource.Stop();
+            else if (Mouse.current.rightButton.wasReleasedThisFrame)
+            {
+                boosterFlame.SetActive(false);
+                audioSource.Stop();
+            }
         }
     }
 
@@ -113,13 +134,21 @@ public class PlayerController : MonoBehaviour
         PlayerPrefs.SetInt("HighScore", highScore);
         PlayerPrefs.Save();
 
+
         Destroy(gameObject);
         Instantiate(explosionEffect, transform.position, transform.rotation);
-        restartButton.style.display = DisplayStyle.Flex;
+        pauseMenu.ShowGameOver();
     }
 
-    void ReloadScene() {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    private void OnDestroy()
+    {
+        Destroy(borderObject);
+    }
+
+    public static void BlinkText(VisualElement targetText, float speed) 
+    {
+        float alpha = Mathf.PingPong(Time.unscaledTime * speed, 1f);
+        targetText.style.color = new Color(1f, 1f, 1f, alpha);
     }
 
 }
