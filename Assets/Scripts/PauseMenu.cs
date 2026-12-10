@@ -1,0 +1,142 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+public class PauseMenu : MonoBehaviour
+{
+    [SerializeField] private UIDocument uiDocument;
+    private VisualElement pausePanel;
+    private VisualElement gameOverPanel;
+
+    private Label pauseText;
+    private Label gameOverText;
+
+    private Button pauseResumeButton;
+    private Button pauseRestartButton;
+    private Button pauseSettingButton;
+    private Button pauseExitButton;
+
+    private Button gameOverRestartButton;
+    private Button gameOverSettingButton;
+    private Button gameOverExitButton;
+
+    private bool isPaused = false;
+    private bool isGameOver = false;
+
+    private void Awake()
+    {
+        if (uiDocument == null) 
+        {
+            uiDocument = GetComponent<UIDocument>();
+        }
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        Time.timeScale = 1f;
+        VisualElement root = uiDocument.rootVisualElement;
+
+        pausePanel      = root.Q<VisualElement>("PausePanel");
+        gameOverPanel   = root.Q<VisualElement>("GameOverPanel");
+
+        pauseText       = root.Q<Label>("PauseLabel");
+        gameOverText    = root.Q<Label>("GameOverLabel");
+
+        pausePanel.style.display    = DisplayStyle.None;
+        gameOverPanel.style.display = DisplayStyle.None;
+
+        pauseResumeButton   = pausePanel.Q<Button>("ResumeButton");
+        pauseRestartButton  = pausePanel.Q<Button>("RestartButton");
+        pauseSettingButton  = pausePanel.Q<Button>("SettingButton");
+        pauseExitButton     = pausePanel.Q<Button>("ExitButton");
+
+        gameOverRestartButton   = gameOverPanel.Q<Button>("RestartButton");
+        gameOverSettingButton   = gameOverPanel.Q<Button>("SettingButton");
+        gameOverExitButton      = gameOverPanel.Q<Button>("ExitButton");
+
+        pauseResumeButton.clicked   += ResumeGame;
+        pauseRestartButton.clicked  += RestartGame;
+        pauseSettingButton.clicked  += OpenSettings;
+        pauseExitButton.clicked     += ExitGame;
+
+        gameOverRestartButton.clicked   += RestartGame;
+        gameOverSettingButton.clicked   += OpenSettings;
+        gameOverExitButton.clicked      += ExitGame;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (isGameOver) return;
+
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) 
+        {
+            if (isPaused)
+                ResumeGame();
+            else 
+                PauseGame();
+        }
+
+        if (isPaused && pauseText != null)
+        {
+            PlayerController.BlinkText(pauseText, 0.5f);
+        } 
+        else if (isGameOver && gameOverText != null)
+        {
+            PlayerController.BlinkText(gameOverText, 0.5f);
+        }
+    }
+
+    void PauseGame()
+    {
+        isPaused = true;
+        pausePanel.style.display = DisplayStyle.Flex;
+        Time.timeScale = 0f;
+    }
+
+    void ResumeGame()
+    {
+        isPaused = false;
+        pausePanel.style.display = DisplayStyle.None;
+        Time.timeScale = 1f;
+    }
+
+    public void ShowGameOver()
+    {
+        isGameOver = true;
+        isPaused = false;
+        Time.timeScale = 1f;
+        pausePanel.style.display = DisplayStyle.None;
+        gameOverPanel.style.display = DisplayStyle.Flex;
+    }
+
+    void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+    }
+    void OpenSettings()
+    {
+        Debug.Log("Settings Button Clicked");
+    }
+
+    void ExitGame()
+    {
+        Debug.Log("Exit Button Clicked");
+    }
+
+    private void OnDestroy()
+    {
+        if (pauseResumeButton != null) pauseResumeButton.clicked -= ResumeGame;
+        if (pauseRestartButton != null) pauseRestartButton.clicked -= RestartGame;
+        if (pauseSettingButton != null) pauseSettingButton.clicked -= OpenSettings;
+        if (pauseExitButton != null) pauseExitButton.clicked -= ExitGame;
+
+        if (gameOverRestartButton != null) gameOverRestartButton.clicked -= RestartGame;
+        if (gameOverSettingButton != null) gameOverSettingButton.clicked -= OpenSettings;
+        if (gameOverExitButton != null) gameOverExitButton.clicked -= ExitGame;
+    }
+
+}
