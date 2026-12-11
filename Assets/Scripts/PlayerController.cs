@@ -1,165 +1,214 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] PauseMenu pauseMenu;
-    private float elapsedTime = 0f;
-    private float score = 0f;
+    [SerializeField] private PauseMenu pauseMenu;
 
+    [Header("Score & UI")]
     public float scoreMultiplier = 10f;
-    public float maxSpeed = 8f;
-    public float thrustForce = 4f;
     public int highScore = 0;
-
-    public Vector3 startPos;
-
-    public GameObject boosterFlame;
     public UIDocument uiDocument;
     private Label scoreText;
     private Label highScoreText;
+    private float elapsedTime = 0f;
+    private float score = 0f;
 
+    [Header("Movement & Boost")]
+    public float thrustForce = 4f;
+    public float maxSpeed = 8f;
+    public float boostThrustForce = 8f;
+    public float boostMaxSpeed = 14f;
+    [SerializeField] private float glideForce = 0.8f;
+
+    [Header("Effects & Audio")]
+    public GameObject boosterFlame;
     public GameObject explosionEffect;
+    public GameObject borderObject;
+    public AudioClip engineSfx;
     public AudioClip boostSfx;
     public AudioClip explodeSfx;
-    public GameObject borderObject;
 
-    Rigidbody2D rb;
-    AudioSource audioSource;
+    [HideInInspector] public Vector3 startPos;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private Rigidbody2D rb;
+    private Camera mainCamera;
+    private AudioSource engineAudioSource;
+    private AudioSource boostAudioSource;
+    private bool isBoosting = false;
+
     void Start()
     {
+        pauseMenu = FindFirstObjectByType<PauseMenu>();
+
         rb = GetComponent<Rigidbody2D>();
+        mainCamera = Camera.main;
+        startPos = transform.position;
+
+        engineAudioSource = GetComponent<AudioSource>();
+        if (engineAudioSource == null) engineAudioSource = gameObject.AddComponent<AudioSource>();
+        engineAudioSource.clip = engineSfx;
+        engineAudioSource.loop = true;
+
+        boostAudioSource = gameObject.AddComponent<AudioSource>();
+        boostAudioSource.clip = boostSfx;
+        boostAudioSource.playOnAwake = false;
 
         scoreText = uiDocument.rootVisualElement.Q<Label>("ScoreLabel");
         highScoreText = uiDocument.rootVisualElement.Q<Label>("HighScoreLabel");
 
         highScore = PlayerPrefs.GetInt("HighScore", 0);
-        highScoreText.text = "High Score:" + highScore;
+        highScoreText.text = "High Score: " + highScore;
 
-        audioSource = GetComponent<AudioSource>();
-
-        startPos = transform.position;
+        SetSfxVolume(PlayerPrefs.GetInt("SfxVolume", 100) / 100f);
     }
 
-    // Update is called once per frame
     void Update()
     {
         UpdateScore();
         MovePlayer();
+        BoostPlayer();
+        ApplyPhysics();
         BlinkText(highScoreText, 2f);
     }
 
-    void UpdateScore() {
+    void UpdateScore()
+    {
         elapsedTime += Time.deltaTime;
         score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
-        Debug.Log("Score : " + score);
         scoreText.text = "Score: " + score;
 
-        if (score > highScore) {
+        if (score > highScore)
+        {
             highScore = Mathf.FloorToInt(score);
             highScoreText.text = "High Score: " + highScore;
         }
-
     }
 
-    void MovePlayer() {
-
+    void MovePlayer()
+    {
         if (Time.timeScale == 0f)
         {
-            if (audioSource.isPlaying) audioSource.Stop();
+            if (engineAudioSource.isPlaying) engineAudioSource.Pause();
             return;
         }
 
-        if (Mouse.current != null)
+        if (Mouse.current != null && Mouse.current.rightButton.isPressed)
         {
-            if (Mouse.current.rightButton.isPressed)
+
+            if (!isBoosting) 
             {
-                if (!boosterFlame.activeSelf) boosterFlame.SetActive(true);
-                if (!audioSource.isPlaying)
+                if (!engineAudioSource.isPlaying && engineSfx != null)
                 {
-                    audioSource.UnPause();
-                    if (!audioSource.isPlaying) audioSource.Play();
-                }
-
-                // Calculate mouse direction
-                Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
-                Vector2 direction = (mousePos - transform.position).normalized;
-
-                // Move player in direction of mouse
-                transform.up = direction;
-                rb.AddForce(direction * thrustForce);
-
-                if (rb.linearVelocity.magnitude > maxSpeed)
-                {
-                    rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
-                }
-
-                if (audioSource.time >= 9.0f)
-                {
-                    audioSource.time = 2.5f;
+                    engineAudioSource.UnPause();
+                    if (!engineAudioSource.isPlaying) engineAudioSource.Play();
                 }
             }
-            else 
+            else
             {
-                if (boosterFlame.activeSelf) boosterFlame.SetActive(false);
-                if (audioSource.isPlaying) audioSource.Stop();
+                if (engineAudioSource.isPlaying) engineAudioSource.Stop();
             }
 
-            if (rb.linearVelocity.sqrMagnitude > 0.01f)
-            {
-                rb.AddForce(rb.linearVelocity.normalized * 0.8f * Time.deltaTime, ForceMode2D.Impulse);
-            }
+            Vector3 mousePos = mainCamera.ScreenToWorldPoint(Mouse.current.position.value);
+            Vector2 direction = ((Vector2)mousePos - (Vector2)transform.position).normalized;
 
-            if (rb.linearVelocity.magnitude > maxSpeed)
-            {
-                rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
-            }
-
-            if (Mouse.current.rightButton.wasPressedThisFrame)
-            {
-                boosterFlame.SetActive(true);
-                audioSource.Play();
-            }
-            else if (Mouse.current.rightButton.wasReleasedThisFrame)
-            {
-                boosterFlame.SetActive(false);
-                audioSource.Stop();
-            }
+            transform.up = direction;
+            rb.AddForce(direction * thrustForce);
         }
+        else
+        {
+            if (engineAudioSource.isPlaying) engineAudioSource.Stop();
+        }
+    }
+
+    void BoostPlayer()
+    {
+        if (Time.timeScale == 0f)
+        {
+            if (boostAudioSource.isPlaying) boostAudioSource.Pause();
+            return;
+        }
+
+        if (Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed)
+        {
+            isBoosting = true;
+
+            if (engineAudioSource.isPlaying) engineAudioSource.Stop();
+            if (!boosterFlame.activeSelf) boosterFlame.SetActive(true);
+
+            if (!boostAudioSource.isPlaying && boostSfx != null)
+            {
+                boostAudioSource.UnPause();
+                if (!boostAudioSource.isPlaying) boostAudioSource.Play();
+            }
+
+            if (boostAudioSource.time >= 9.0f)
+            {
+                boostAudioSource.time = 2.5f;
+            }
+
+            rb.AddForce((Vector2)transform.up * boostThrustForce);
+        }
+        else
+        {
+            isBoosting = false;
+
+            if (boosterFlame.activeSelf) boosterFlame.SetActive(false);
+            if (boostAudioSource.isPlaying) boostAudioSource.Stop();
+        }
+    }
+
+    void ApplyPhysics()
+    {
+        if (Time.timeScale == 0f) return;
+
+        if (rb.linearVelocity.sqrMagnitude > 0.01f)
+        {
+            rb.AddForce(rb.linearVelocity.normalized * glideForce * Time.deltaTime, ForceMode2D.Impulse);
+        }
+
+        float currentMaxSpeed = isBoosting ? boostMaxSpeed : maxSpeed;
+        rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, currentMaxSpeed);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (borderObject != null) borderObject.SetActive(false);
+        Instantiate(explosionEffect, transform.position, transform.rotation);
+
+        if (borderObject != null) 
+            borderObject.SetActive(false);
+
+        if(pauseMenu != null)
+            pauseMenu.ShowGameOver();
 
         PlayerPrefs.SetInt("HighScore", highScore);
         PlayerPrefs.Save();
 
-        Instantiate(explosionEffect, transform.position, transform.rotation);
         gameObject.SetActive(false);
-        pauseMenu.ShowGameOver();
     }
 
-    public static void BlinkText(VisualElement targetText, float speed) 
+    public void SetSfxVolume(float volume)
+    {
+        if (engineAudioSource != null) engineAudioSource.volume = volume;
+        if (boostAudioSource != null) boostAudioSource.volume = volume;
+    }
+
+    public static void BlinkText(VisualElement targetText, float speed)
     {
         float alpha = Mathf.PingPong(Time.unscaledTime * speed, 1f);
         targetText.style.color = new Color(1f, 1f, 1f, alpha);
     }
 
-
     public void ResetPlayer()
     {
         if (borderObject != null) borderObject.SetActive(true);
 
+        isBoosting = false;
         gameObject.SetActive(true);
         transform.position = startPos;
         transform.rotation = Quaternion.identity;
-        
+
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
 
