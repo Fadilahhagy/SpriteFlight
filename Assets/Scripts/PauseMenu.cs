@@ -24,12 +24,18 @@ public class PauseMenu : MonoBehaviour
     private bool isPaused = false;
     private bool isGameOver = false;
 
+    private PlayerController playerController;
+    private Obstacle getObstacle;
+
     private void Awake()
     {
         if (uiDocument == null) 
         {
             uiDocument = GetComponent<UIDocument>();
         }
+
+        playerController = FindFirstObjectByType<PlayerController>();
+        getObstacle = FindFirstObjectByType<Obstacle>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -69,6 +75,15 @@ public class PauseMenu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isPaused && pauseText != null)
+        {
+            PlayerController.BlinkText(pauseText, 0.5f);
+        } 
+        else if (isGameOver && gameOverText != null)
+        {
+            PlayerController.BlinkText(gameOverText, 0.5f);
+        }
+
         if (isGameOver) return;
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) 
@@ -79,14 +94,7 @@ public class PauseMenu : MonoBehaviour
                 PauseGame();
         }
 
-        if (isPaused && pauseText != null)
-        {
-            PlayerController.BlinkText(pauseText, 0.5f);
-        } 
-        else if (isGameOver && gameOverText != null)
-        {
-            PlayerController.BlinkText(gameOverText, 0.5f);
-        }
+
     }
 
     void PauseGame()
@@ -114,8 +122,22 @@ public class PauseMenu : MonoBehaviour
 
     void RestartGame()
     {
+        isPaused = false;
+        isGameOver = false;
         Time.timeScale = 1f;
-        SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+
+        pausePanel.style.display = DisplayStyle.None;        
+        gameOverPanel.style.display = DisplayStyle.None;
+
+        foreach (Obstacle obs in FindObjectsByType<Obstacle>(FindObjectsSortMode.None))
+        {
+            obs.ResetObstacle();
+        }
+
+        if (playerController != null)
+        {
+            playerController.ResetPlayer();
+        }
     }
     void OpenSettings()
     {
