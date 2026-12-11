@@ -15,6 +15,8 @@ public class PlayerController : MonoBehaviour
     public float thrustForce = 4f;
     public int highScore = 0;
 
+    public Vector3 startPos;
+
     public GameObject boosterFlame;
     public UIDocument uiDocument;
     private Label scoreText;
@@ -40,6 +42,8 @@ public class PlayerController : MonoBehaviour
         highScoreText.text = "High Score:" + highScore;
 
         audioSource = GetComponent<AudioSource>();
+
+        startPos = transform.position;
     }
 
     // Update is called once per frame
@@ -131,18 +135,14 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if (borderObject != null) borderObject.SetActive(false);
+
         PlayerPrefs.SetInt("HighScore", highScore);
         PlayerPrefs.Save();
 
-
-        Destroy(gameObject);
         Instantiate(explosionEffect, transform.position, transform.rotation);
+        gameObject.SetActive(false);
         pauseMenu.ShowGameOver();
-    }
-
-    private void OnDestroy()
-    {
-        Destroy(borderObject);
     }
 
     public static void BlinkText(VisualElement targetText, float speed) 
@@ -151,4 +151,20 @@ public class PlayerController : MonoBehaviour
         targetText.style.color = new Color(1f, 1f, 1f, alpha);
     }
 
+
+    public void ResetPlayer()
+    {
+        if (borderObject != null) borderObject.SetActive(true);
+
+        gameObject.SetActive(true);
+        transform.position = startPos;
+        transform.rotation = Quaternion.identity;
+        
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+
+        elapsedTime = 0f;
+        if (scoreText != null) scoreText.text = "Score: 0";
+        if (boosterFlame != null) boosterFlame.SetActive(false);
+    }
 }

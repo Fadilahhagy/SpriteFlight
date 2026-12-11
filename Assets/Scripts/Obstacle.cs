@@ -13,10 +13,14 @@ public class Obstacle : MonoBehaviour
     public GameObject bounceEffectPrefab;
 
     Rigidbody2D rb;
+    private Vector3 startPos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        startPos = transform.position;
+        rb = GetComponent<Rigidbody2D>();
+
         float randomSize = Random.Range(minSize, maxSize);
         transform.localScale = new Vector3(randomSize, randomSize, 1);
         
@@ -24,19 +28,30 @@ public class Obstacle : MonoBehaviour
         float sizeRatio = Mathf.InverseLerp(minSize, maxSize, randomSize);
         float randomSpeed = Mathf.Lerp(minSpeed, maxSpeed, sizeRatio);
 
-        Vector2 randomDirection = Random.insideUnitCircle.normalized;
-
-        rb = GetComponent<Rigidbody2D>();
-        rb.AddForce(randomDirection * 100);
-
-        float randomTorque = Random.Range(-maxSpinSpeed, maxSpinSpeed);
-        rb.AddTorque(randomTorque);
+        LaunchObstacle();
     }
 
     // Update is called once per frame
     void Update()
     {
 
+    }
+
+    void LaunchObstacle()
+    {
+        Vector2 randomDirection = Random.insideUnitCircle.normalized;
+        rb.AddForce(randomDirection * 100);
+
+        float randomTorque = Random.Range(-maxSpinSpeed, maxSpinSpeed);
+        rb.AddTorque(randomTorque);
+    }
+
+    public void ResetObstacle() 
+    {
+        transform.position = startPos;
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        LaunchObstacle();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -47,7 +62,6 @@ public class Obstacle : MonoBehaviour
         Destroy(bounceEffect, 1f);
 
         rb.AddForce(rb.linearVelocity.normalized * 0.5f, ForceMode2D.Impulse);
-
         rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, maxBounceVelocity);
 
     }
