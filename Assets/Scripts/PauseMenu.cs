@@ -26,6 +26,7 @@ public class PauseMenu : MonoBehaviour
 
     private PlayerController playerController;
     private Obstacle getObstacle;
+    private SettingsMenu settingsMenu;
 
     private void Awake()
     {
@@ -34,11 +35,11 @@ public class PauseMenu : MonoBehaviour
             uiDocument = GetComponent<UIDocument>();
         }
 
+        settingsMenu = GetComponent<SettingsMenu>();
         playerController = FindFirstObjectByType<PlayerController>();
         getObstacle = FindFirstObjectByType<Obstacle>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Time.timeScale = 1f;
@@ -72,7 +73,6 @@ public class PauseMenu : MonoBehaviour
         gameOverExitButton.clicked      += ExitGame;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isPaused && pauseText != null)
@@ -88,13 +88,13 @@ public class PauseMenu : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) 
         {
-            if (isPaused)
+            if (settingsMenu != null && settingsMenu.IsOpen)
+                settingsMenu.CloseSettings();
+            else if(isPaused)
                 ResumeGame();
-            else 
+            else
                 PauseGame();
         }
-
-
     }
 
     void PauseGame()
@@ -141,7 +141,20 @@ public class PauseMenu : MonoBehaviour
     }
     void OpenSettings()
     {
-        Debug.Log("Settings Button Clicked");
+        pausePanel.style.display = DisplayStyle.None;
+        gameOverPanel.style.display = DisplayStyle.None;
+
+        if (settingsMenu != null)
+        {
+            settingsMenu.OpenSettings();
+        }
+    }
+    public void OnSettingsClosed()
+    {
+        if (isGameOver)
+            gameOverPanel.style.display = DisplayStyle.Flex;
+        else if(isPaused) 
+            pausePanel.style.display = DisplayStyle.Flex;
     }
 
     void ExitGame()
