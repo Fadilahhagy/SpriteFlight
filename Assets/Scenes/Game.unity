@@ -416,6 +416,7 @@ GameObject:
   - component: {fileID: 354728327}
   - component: {fileID: 354728326}
   - component: {fileID: 354728328}
+  - component: {fileID: 354728329}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -450,7 +451,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 354728325}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -470,6 +471,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiDocument: {fileID: 0}
+--- !u!114 &354728329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354728325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16609313ad383dd46b119cfd1269c302, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiDocument: {fileID: 0}
+  bgmAudioSource: {fileID: 464552903}
+  playerController: {fileID: 0}
 --- !u!1 &366779785
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,16 +612,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseMenu: {fileID: 354728328}
   scoreMultiplier: 10
-  maxSpeed: 5
-  thrustForce: 10
   highScore: 0
-  startPos: {x: 0, y: -4, z: 0}
-  boosterFlame: {fileID: 1192804831}
   uiDocument: {fileID: 354728326}
+  thrustForce: 10
+  maxSpeed: 5
+  boostThrustForce: 8
+  boostMaxSpeed: 14
+  glideForce: 0.8
+  boosterFlame: {fileID: 1192804831}
   explosionEffect: {fileID: 798318319452989836, guid: 7f41b641284f3954dac6089cf3aa4b37, type: 3}
+  borderObject: {fileID: 1145312553}
+  engineSfx: {fileID: 8300000, guid: 638552a335e247d46874362573d51bec, type: 3}
   boostSfx: {fileID: 8300000, guid: b08ca67c9d678b543b0320497730bdbe, type: 3}
   explodeSfx: {fileID: 8300000, guid: df6b9c9fb98c9bd4592a72a897dcf80c, type: 3}
-  borderObject: {fileID: 1145312553}
+  startPos: {x: 0, y: -4, z: 0}
 --- !u!82 &438571429
 AudioSource:
   m_ObjectHideFlags: 0
@@ -617,7 +637,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: b08ca67c9d678b543b0320497730bdbe, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -1265,7 +1285,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1145312554}
-  - component: {fileID: 1145312555}
   m_Layer: 0
   m_Name: Borders
   m_TagString: Untagged
@@ -1292,22 +1311,6 @@ Transform:
   - {fileID: 1951848314}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1145312555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1145312553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2a241d2eeb6602448a3e9ff9040d295, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  borderTop: {fileID: 1021722330}
-  borderBottom: {fileID: 785533257}
-  borderLeft: {fileID: 1951848314}
-  borderRight: {fileID: 1442009373}
 --- !u!1 &1162969279
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,9 +2264,9 @@ SceneRoots:
   - {fileID: 1162969282}
   - {fileID: 1145312554}
   - {fileID: 438571426}
-  - {fileID: 354728327}
   - {fileID: 37728465}
   - {fileID: 366779787}
   - {fileID: 1919687842}
   - {fileID: 484223578}
   - {fileID: 464552904}
+  - {fileID: 354728327}
