@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
@@ -26,9 +27,13 @@ public class PlayerController : MonoBehaviour
     public GameObject boosterFlame;
     public GameObject explosionEffect;
     public GameObject borderObject;
+    [Range(0f, 1f)] public float engineVolume = 0.4f;
     public AudioClip engineSfx;
+    [Range(0f, 1f)] public float boostVolume = 0.5f;
     public AudioClip boostSfx;
+    [Range(0f, 1f)] public float explodeVolume = 0.5f;
     public AudioClip explodeSfx;
+    private float currentSfxVolume;
 
     [HideInInspector] public Vector3 startPos;
 
@@ -36,6 +41,7 @@ public class PlayerController : MonoBehaviour
     private Camera mainCamera;
     private AudioSource engineAudioSource;
     private AudioSource boostAudioSource;
+    public  AudioMixerGroup sfxMixerGroup;
     private bool isBoosting = false;
 
     void Start()
@@ -172,9 +178,28 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, currentMaxSpeed);
     }
 
+    private void PlayExplosion2D(AudioClip clip)
+    {
+        if (clip == null || currentSfxVolume <= 0f) return;
+
+        GameObject sfxObj = new GameObject("ExplosionSFX");
+        AudioSource src = sfxObj.AddComponent<AudioSource>();
+        src.clip = clip;
+        src.spatialBlend = 0f;
+
+        if (sfxMixerGroup != null)
+            src.outputAudioMixerGroup = sfxMixerGroup;
+
+        src.volume = explodeVolume * currentSfxVolume;
+        src.Play();
+        Destroy(sfxObj, clip.length);
+    }
+
     void OnCollisionEnter2D(Collision2D collision)
     {
         Instantiate(explosionEffect, transform.position, transform.rotation);
+
+        PlayExplosion2D(explodeSfx);
 
         if (borderObject != null) 
             borderObject.SetActive(false);
@@ -190,8 +215,13 @@ public class PlayerController : MonoBehaviour
 
     public void SetSfxVolume(float volume)
     {
-        if (engineAudioSource != null) engineAudioSource.volume = volume;
-        if (boostAudioSource != null) boostAudioSource.volume = volume;
+        currentSfxVolume = Mathf.Clamp01(volume);
+
+        if (engineAudioSource != null)
+            engineAudioSource.volume = engineVolume * currentSfxVolume;
+
+        if (boostAudioSource != null)
+            boostAudioSource.volume = boostVolume * currentSfxVolume;
     }
 
     public static void BlinkText(VisualElement targetText, float speed)
