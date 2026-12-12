@@ -15,6 +15,7 @@ public class PauseMenu : MonoBehaviour
     private Button pauseResumeButton;
     private Button pauseRestartButton;
     private Button pauseSettingButton;
+    private Button pauseCloseButton;
     private Button pauseExitButton;
 
     private Button gameOverRestartButton;
@@ -57,19 +58,19 @@ public class PauseMenu : MonoBehaviour
         pauseResumeButton   = pausePanel.Q<Button>("ResumeButton");
         pauseRestartButton  = pausePanel.Q<Button>("RestartButton");
         pauseSettingButton  = pausePanel.Q<Button>("SettingButton");
+        pauseCloseButton    = pausePanel.Q<Button>("CloseButton");
         pauseExitButton     = pausePanel.Q<Button>("ExitButton");
 
         gameOverRestartButton   = gameOverPanel.Q<Button>("RestartButton");
-        gameOverSettingButton   = gameOverPanel.Q<Button>("SettingButton");
         gameOverExitButton      = gameOverPanel.Q<Button>("ExitButton");
 
         pauseResumeButton.clicked   += ResumeGame;
         pauseRestartButton.clicked  += RestartGame;
         pauseSettingButton.clicked  += OpenSettings;
+        pauseCloseButton.clicked    += ResumeGame;
         pauseExitButton.clicked     += ExitGame;
 
         gameOverRestartButton.clicked   += RestartGame;
-        gameOverSettingButton.clicked   += OpenSettings;
         gameOverExitButton.clicked      += ExitGame;
     }
 
@@ -89,7 +90,7 @@ public class PauseMenu : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) 
         {
             if (settingsMenu != null && settingsMenu.IsOpen)
-                settingsMenu.CloseSettings();
+                settingsMenu.BackButton();
             else if(isPaused)
                 ResumeGame();
             else
@@ -104,7 +105,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    void ResumeGame()
+    public void ResumeGame()
     {
         isPaused = false;
         pausePanel.style.display = DisplayStyle.None;
@@ -139,6 +140,7 @@ public class PauseMenu : MonoBehaviour
             playerController.ResetPlayer();
         }
     }
+
     void OpenSettings()
     {
         pausePanel.style.display = DisplayStyle.None;
@@ -149,6 +151,7 @@ public class PauseMenu : MonoBehaviour
             settingsMenu.OpenSettings();
         }
     }
+
     public void OnSettingsClosed()
     {
         if (isGameOver)
@@ -159,19 +162,19 @@ public class PauseMenu : MonoBehaviour
 
     void ExitGame()
     {
-        Debug.Log("Exit Button Clicked");
+        SceneManager.LoadScene("MainMenu");
     }
 
     private void OnDestroy()
     {
-        if (pauseResumeButton != null) pauseResumeButton.clicked -= ResumeGame;
-        if (pauseRestartButton != null) pauseRestartButton.clicked -= RestartGame;
-        if (pauseSettingButton != null) pauseSettingButton.clicked -= OpenSettings;
-        if (pauseExitButton != null) pauseExitButton.clicked -= ExitGame;
+        if (pauseResumeButton   != null) pauseResumeButton.clicked  -= ResumeGame;
+        if (pauseRestartButton  != null) pauseRestartButton.clicked -= RestartGame;
+        if (pauseSettingButton  != null) pauseSettingButton.clicked -= OpenSettings;
+        if (pauseCloseButton    != null) pauseSettingButton.clicked -= ResumeGame;
+        if (pauseExitButton     != null) pauseExitButton.clicked    -= ExitGame;
 
-        if (gameOverRestartButton != null) gameOverRestartButton.clicked -= RestartGame;
-        if (gameOverSettingButton != null) gameOverSettingButton.clicked -= OpenSettings;
-        if (gameOverExitButton != null) gameOverExitButton.clicked -= ExitGame;
+        if (gameOverRestartButton   != null) gameOverRestartButton.clicked  -= RestartGame;
+        if (gameOverExitButton      != null) gameOverExitButton.clicked     -= ExitGame;
     }
 
 }

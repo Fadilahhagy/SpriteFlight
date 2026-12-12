@@ -12,6 +12,7 @@ public class SettingsMenu : MonoBehaviour
     private SliderInt bgmSlider;
     private SliderInt sfxSlider;
     private Button backButton;
+    private Button closeButton;
 
     private VisualElement bgmFill;
     private VisualElement sfxFill;
@@ -40,9 +41,11 @@ public class SettingsMenu : MonoBehaviour
         if (settingsPanel != null)
             settingsPanel.style.display = DisplayStyle.None;
 
-        bgmSlider = root.Q<SliderInt>("BgmSlider");
-        sfxSlider = root.Q<SliderInt>("SfxSlider");
-        backButton = root.Q<Button>("BackButton");
+        bgmSlider   = root.Q<SliderInt>("BgmSlider");
+        sfxSlider   = root.Q<SliderInt>("SfxSlider");
+        backButton  = root.Q<Button>("BackButton");
+        if (settingsPanel != null)
+            closeButton = settingsPanel.Q<Button>("CloseButton");
 
         SetupCustomBar(bgmSlider, out bgmFill, out bgmBarLabel);
         SetupCustomBar(sfxSlider, out sfxFill, out sfxBarLabel);
@@ -58,7 +61,8 @@ public class SettingsMenu : MonoBehaviour
 
         bgmSlider.RegisterValueChangedCallback(OnBgmChanged);
         sfxSlider.RegisterValueChangedCallback(OnSfxChanged);
-        backButton.clicked += CloseSettings;
+        backButton.clicked += BackButton;
+        closeButton.clicked += CloseButton;
     }
 
     private void SetupCustomBar(SliderInt slider, out VisualElement fill, out Label centerLabel)
@@ -97,7 +101,7 @@ public class SettingsMenu : MonoBehaviour
         settingsPanel.style.display = DisplayStyle.Flex;
     }
 
-    public void CloseSettings()
+    public void BackButton()
     {
         IsOpen = false;
         settingsPanel.style.display = DisplayStyle.None;
@@ -106,6 +110,18 @@ public class SettingsMenu : MonoBehaviour
         if (pauseMenu != null)
         {
             pauseMenu.OnSettingsClosed();
+        }
+    }
+
+    public void CloseButton()
+    {
+        IsOpen = false;
+        settingsPanel.style.display = DisplayStyle.None;
+        PlayerPrefs.Save();
+
+        if (pauseMenu != null)
+        {
+            pauseMenu.ResumeGame();
         }
     }
 
@@ -139,8 +155,9 @@ public class SettingsMenu : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (bgmSlider != null) bgmSlider.UnregisterValueChangedCallback(OnBgmChanged);
-        if (sfxSlider != null) sfxSlider.UnregisterValueChangedCallback(OnSfxChanged);
-        if (backButton != null) backButton.clicked -= CloseSettings;
+        if (bgmSlider   != null) bgmSlider.UnregisterValueChangedCallback(OnBgmChanged);
+        if (sfxSlider   != null) sfxSlider.UnregisterValueChangedCallback(OnSfxChanged);
+        if (backButton  != null) backButton.clicked -= BackButton;
+        if (closeButton != null) closeButton.clicked -= CloseButton;
     }
 }
