@@ -168,17 +168,16 @@
     margin-top: -14px;
     background-color: transparent;
     border-width: 0;
-    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .unity-base-slider__fill {
     position: absolute;
     left: 0;
     top: 0;
-    height: 100%;
+    bottom: 0;
+    height: auto;
     background-color: transparent;
-    border-width: 0;
-    -unity-background-scale-mode: stretch-to-fill;
+    background-image: resource("Assets/GUI/hud/bar-fill-normal.png");
 }
 
 .unity-base-slider__dragger {
