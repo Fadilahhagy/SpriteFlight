@@ -622,10 +622,14 @@ MonoBehaviour:
   boosterFlame: {fileID: 1192804831}
   explosionEffect: {fileID: 798318319452989836, guid: 7f41b641284f3954dac6089cf3aa4b37, type: 3}
   borderObject: {fileID: 1145312553}
+  engineVolume: 0.4
   engineSfx: {fileID: 8300000, guid: 638552a335e247d46874362573d51bec, type: 3}
+  boostVolume: 0.5
   boostSfx: {fileID: 8300000, guid: b08ca67c9d678b543b0320497730bdbe, type: 3}
-  explodeSfx: {fileID: 8300000, guid: df6b9c9fb98c9bd4592a72a897dcf80c, type: 3}
+  explodeVolume: 0.5
+  explodeSfx: {fileID: 8300000, guid: 2c50fcedcd2c6404791742e48dc9ba1c, type: 3}
   startPos: {x: 0, y: -4, z: 0}
+  sfxMixerGroup: {fileID: 0}
 --- !u!82 &438571429
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2131,6 +2135,10 @@ PrefabInstance:
       propertyPath: maxSize
       value: 5.5
       objectReference: {fileID: 0}
+    - target: {fileID: 510595194090296155, guid: 9b7e604dfa834f74bb1b3269278f8557, type: 3}
+      propertyPath: bounceSfx
+      value: 
+      objectReference: {fileID: 8300000, guid: 5d9641d30a89b8d4b8c0d3b5ce0a170d, type: 3}
     - target: {fileID: 5236354162639251738, guid: 9b7e604dfa834f74bb1b3269278f8557, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.93
