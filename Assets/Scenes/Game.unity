@@ -470,7 +470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a314cd3056270fe4794bf6a3cee9aead, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiDocument: {fileID: 0}
+  uiDocument: {fileID: 354728326}
 --- !u!114 &354728329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -483,9 +483,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16609313ad383dd46b119cfd1269c302, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uiDocument: {fileID: 0}
+  uiDocument: {fileID: 354728326}
   bgmAudioSource: {fileID: 464552903}
-  playerController: {fileID: 0}
+  playerController: {fileID: 438571428}
 --- !u!1 &366779785
 GameObject:
   m_ObjectHideFlags: 0
