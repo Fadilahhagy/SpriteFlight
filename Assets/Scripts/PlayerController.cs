@@ -20,8 +20,9 @@ public class PlayerController : MonoBehaviour
     public float thrustForce = 4f;
     public float maxSpeed = 8f;
     public float boostThrustForce = 8f;
+    public float brakeForce = 2.5f;
     public float boostMaxSpeed = 14f;
-    [SerializeField] private float glideForce = 0.8f;
+    [SerializeField] private float glideForce = 0.5f;
 
     [Header("Effects & Audio")]
     public GameObject boosterFlame;
@@ -42,7 +43,9 @@ public class PlayerController : MonoBehaviour
     private AudioSource engineAudioSource;
     private AudioSource boostAudioSource;
     public  AudioMixerGroup sfxMixerGroup;
+
     private bool isBoosting = false;
+    private bool isBraking = false;
 
     void Start()
     {
@@ -75,6 +78,7 @@ public class PlayerController : MonoBehaviour
         UpdateScore();
         MovePlayer();
         BoostPlayer();
+        BrakeForce();
         ApplyPhysics();
         BlinkText(highScoreText, 2f);
     }
@@ -165,11 +169,34 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void BrakeForce()
+    {
+        if (Time.timeScale == 0f) return;
+
+        if (Keyboard.current != null && Keyboard.current.spaceKey.isPressed)
+        {
+            isBraking = true;
+
+            if (rb.linearVelocity.sqrMagnitude > 0.05f)
+            {
+                rb.AddForce(-rb.linearVelocity.normalized * brakeForce);
+            }
+            else
+            {
+                rb.linearVelocity = Vector2.zero;
+            }
+        }
+        else 
+        {
+            isBraking = false;
+        }
+    }
+
     void ApplyPhysics()
     {
         if (Time.timeScale == 0f) return;
 
-        if (rb.linearVelocity.sqrMagnitude > 0.01f)
+        if (!isBraking && rb.linearVelocity.sqrMagnitude > 0.01f)
         {
             rb.AddForce(rb.linearVelocity.normalized * glideForce * Time.deltaTime, ForceMode2D.Impulse);
         }
