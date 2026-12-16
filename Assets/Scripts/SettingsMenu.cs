@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -11,6 +12,8 @@ public class SettingsMenu : MonoBehaviour
     private VisualElement settingsPanel;
     private SliderInt bgmSlider;
     private SliderInt sfxSlider;
+    private DropdownField resolutionDropdown;
+    private RadioButtonGroup displayModeRadioGroup;
     private Button backButton;
     private Button closeButton;
 
@@ -21,6 +24,16 @@ public class SettingsMenu : MonoBehaviour
 
     private const string BGM_PREFIX = "BGM Volume ";
     private const string SFX_PREFIX = "SFX Volume ";
+
+    private readonly Vector2Int[] presetResolutions = new Vector2Int[]
+    {
+        new Vector2Int(2560, 1440),
+        new Vector2Int(1920, 1080),
+        new Vector2Int(1600, 900),
+        new Vector2Int(1366, 768),
+        new Vector2Int(1280, 720),
+    };
+    private readonly List<Vector2Int> filteredResolutions = new List<Vector2Int>();
 
     public bool IsOpen { get; private set; } = false;
 
@@ -41,11 +54,14 @@ public class SettingsMenu : MonoBehaviour
         if (settingsPanel != null)
             settingsPanel.style.display = DisplayStyle.None;
 
-        bgmSlider   = root.Q<SliderInt>("BgmSlider");
-        sfxSlider   = root.Q<SliderInt>("SfxSlider");
-        backButton  = root.Q<Button>("BackButton");
-        if (settingsPanel != null)
-            closeButton = settingsPanel.Q<Button>("CloseButton");
+        bgmSlider               = root.Q<SliderInt>("BgmSlider");
+        sfxSlider               = root.Q<SliderInt>("SfxSlider");
+        displayModeRadioGroup   = root.Q<RadioButtonGroup>("DisplayModeGroup");
+        resolutionDropdown      = root.Q<DropdownField>("ResolutionDropdown");
+        backButton              = root.Q<Button>("BackButton");
+        closeButton = settingsPanel != null
+                    ? settingsPanel.Q<Button>("CloseButton")
+                    : root.Q<Button>("CloseButton");
 
         SetupCustomBar(bgmSlider, out bgmFill, out bgmBarLabel);
         SetupCustomBar(sfxSlider, out sfxFill, out sfxBarLabel);
@@ -59,10 +75,77 @@ public class SettingsMenu : MonoBehaviour
         ApplyBgmVolume(savedBgm);
         ApplySfxVolume(savedSfx);
 
+        SetupDisplaySettings();
+
         bgmSlider.RegisterValueChangedCallback(OnBgmChanged);
         sfxSlider.RegisterValueChangedCallback(OnSfxChanged);
-        backButton.clicked += BackButton;
-        closeButton.clicked += CloseButton;
+        if (backButton != null) backButton.clicked += BackButton;
+        if (closeButton != null) closeButton.clicked += CloseButton;
+    }
+
+    private void SetupDisplaySettings()
+    {
+        filteredResolutions.Clear();
+        List<string> resolutionChoices = new List<string>();
+
+        foreach (Vector2Int res in presetResolutions)
+        {
+            filteredResolutions.Add(res);
+            resolutionChoices.Add($"{res.x} x {res.y}");
+        }
+
+        int savedFullscreen = PlayerPrefs.GetInt("IsFullscreen", 1);
+        int savedResIndex = Mathf.Clamp(PlayerPrefs.GetInt("ResolutionIndex", 1), 0, filteredResolutions.Count - 1);
+
+        if (displayModeRadioGroup != null)
+        {
+            displayModeRadioGroup.choices = new List<string> { "Fullscreen", "Bordered" };
+            displayModeRadioGroup.SetValueWithoutNotify(savedFullscreen == 1 ? 0 : 1);
+            displayModeRadioGroup.RegisterValueChangedCallback(OnDisplayModeChanged);
+        }
+
+        if (resolutionDropdown != null)
+        {
+            resolutionDropdown.choices = resolutionChoices;
+            resolutionDropdown.index = savedResIndex;
+            resolutionDropdown.RegisterValueChangedCallback(OnResolutionChanged);
+        }
+
+        ApplyScreenSettings(savedFullscreen == 1, savedResIndex);
+    }
+
+    private void OnDisplayModeChanged(ChangeEvent<int> evt)
+    {
+        bool isFullscreen = (evt.newValue == 0);
+        int resIndex = (resolutionDropdown != null)
+            ? resolutionDropdown.index
+            : PlayerPrefs.GetInt("ResolutionIndex", 0);
+
+        PlayerPrefs.SetInt("IsFullscreen", isFullscreen ? 1 : 0);
+        ApplyScreenSettings(isFullscreen, resIndex);
+    }
+
+    private void OnResolutionChanged(ChangeEvent<string> evt)
+    {
+        int resIndex = resolutionDropdown.index;
+        bool isFullscreen = (displayModeRadioGroup != null)
+            ? (displayModeRadioGroup.value == 0)
+            : (PlayerPrefs.GetInt("IsFullscreen", 1) == 1);
+
+        PlayerPrefs.SetInt("ResolutionIndex", resIndex);
+        ApplyScreenSettings(isFullscreen, resIndex);
+    }
+
+    private void ApplyScreenSettings(bool isFullscreen, int resIndex)
+    {
+        if (filteredResolutions.Count == 0) return;
+
+        resIndex = Mathf.Clamp(resIndex, 0, filteredResolutions.Count - 1);
+        Vector2Int targetRes = filteredResolutions[resIndex];
+        FullScreenMode mode = isFullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
+
+        Screen.SetResolution(targetRes.x, targetRes.y, mode);
+        Debug.Log($"[Settings] Mode:{mode} | Resolution:{targetRes.x} x {targetRes.y}");
     }
 
     private void SetupCustomBar(SliderInt slider, out VisualElement fill, out Label centerLabel)
@@ -155,9 +238,11 @@ public class SettingsMenu : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (bgmSlider   != null) bgmSlider.UnregisterValueChangedCallback(OnBgmChanged);
-        if (sfxSlider   != null) sfxSlider.UnregisterValueChangedCallback(OnSfxChanged);
-        if (backButton  != null) backButton.clicked -= BackButton;
+        if (bgmSlider != null) bgmSlider.UnregisterValueChangedCallback(OnBgmChanged);
+        if (sfxSlider != null) sfxSlider.UnregisterValueChangedCallback(OnSfxChanged);
+        if (displayModeRadioGroup != null) displayModeRadioGroup.UnregisterValueChangedCallback(OnDisplayModeChanged);
+        if (resolutionDropdown != null) resolutionDropdown.UnregisterValueChangedCallback(OnResolutionChanged);
+        if (backButton != null) backButton.clicked -= BackButton;
         if (closeButton != null) closeButton.clicked -= CloseButton;
     }
 }

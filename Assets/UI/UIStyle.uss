@@ -184,3 +184,195 @@
     border-bottom-color: rgba(149, 149, 149, 0);
     background-image: url("project://database/Assets/GUI/buttons/button-primary-hover.png?fileID=2800000&guid=07b076e96fce3944280be297c09d5cf3&type=3#button-primary-hover");
 }
+
+.display-mode-group {
+    width: 60%;
+    margin-bottom: 14px;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.display-mode-group .unity-radio-button-group__container {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.display-mode-group .unity-radio-button {
+    flex-direction: row;
+    align-items: center;
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    padding: 4px 8px;
+}
+
+.display-mode-group .unity-radio-button__checkmark-background {
+    width: 18px;
+    height: 18px;
+    background-color: rgba(12, 16, 40, 0.85);
+    background-image: none;
+    border-color: rgba(228, 119, 228, 0.5);
+    border-width: 1.5px;
+    border-radius: 2px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+}
+
+.display-mode-group .unity-radio-button__checkmark {
+    width: 10px;
+    height: 10px;
+    background-color: transparent;
+    background-image: none;
+    border-radius: 1px;
+}
+
+.display-mode-group .unity-radio-button:checked .unity-radio-button__checkmark-background {
+    border-color: rgb(100, 230, 255);
+}
+
+.display-mode-group .unity-radio-button:checked .unity-radio-button__checkmark {
+    background-color: rgb(100, 230, 255);
+}
+
+.display-mode-group .unity-radio-button__label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 18px;
+    margin-left: 0;
+}
+
+.display-mode-group .unity-radio-button:checked .unity-radio-button__label {
+    color: rgb(255, 255, 255);
+}
+
+.settings-dropdown {
+    width: 60%;
+    margin-bottom: 14px;
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.settings-dropdown .unity-base-field__label {
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    min-width: auto;
+    padding-left: 0;
+}
+
+.settings-dropdown .unity-base-popup-field__input {
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    padding-left: 8px;
+    padding-right: 4px;
+    justify-content: flex-end;
+}
+
+.settings-dropdown .unity-base-popup-field__input:hover {
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    padding-left: 8px;
+    padding-right: 4px;
+    justify-content: flex-end;
+}
+
+.settings-dropdown .unity-base-popup-field__input:focus {
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    padding-left: 8px;
+    padding-right: 4px;
+    justify-content: flex-end;
+}
+
+.settings-dropdown .unity-base-popup-field__text {
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    -unity-text-align: middle-right;
+}
+
+.settings-dropdown .unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.unity-base-dropdown__container-outer {
+    background-color: rgb(12, 16, 40);
+    background-image: none;
+    border-color: rgb(65, 105, 225);
+    border-width: 2px;
+    border-radius: 4px;
+}
+
+.unity-base-dropdown__container-inner {
+    background-color: rgb(12, 16, 40);
+    background-image: none;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.unity-base-dropdown__item {
+    background-color: transparent;
+    background-image: none;
+    height: 34px;
+    padding-left: 12px;
+    padding-right: 12px;
+    justify-content: center;
+}
+
+.unity-base-dropdown__item:hover {
+    background-color: rgba(65, 105, 225, 0.45);
+    background-image: none;
+}
+
+.unity-base-dropdown__item:checked {
+    background-color: rgba(65, 105, 225, 0.45);
+    background-image: none;
+}
+
+.unity-base-dropdown__label {
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+    -unity-text-align: middle-left;
+}
+
+.unity-base-dropdown__checkmark {
+    -unity-background-image-tint-color: rgb(100, 230, 255);
+}
+
+.btn-play:hover {
+    background-image: url("project://database/Assets/GUI/buttons/button-primary-hover.png?fileID=2800000&guid=07b076e96fce3944280be297c09d5cf3&type=3#button-primary-hover");
+}
+
+.btn-play:active {
+    background-image: url("project://database/Assets/GUI/buttons/button-primary-pressed.png?fileID=2800000&guid=9603867288bcf2a4990af5ce4ba4d708&type=3#button-primary-pressed");
+}
+
+.btn-play {
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    top: -54px;
+    background-image: url("project://database/Assets/GUI/buttons/button-primary-normal.png?fileID=2800000&guid=d12451d8e1f792c4fa2bc7a670633fcc&type=3#button-primary-normal");
+    width: 224px;
+    color: rgb(255, 255, 255);
+    -unity-font-definition: url("project://database/Assets/Fonts/CozySpacePixelMono-Regular.ttf?fileID=12800000&guid=cca3b708fb2880a43a4a86df02d86af3&type=3#CozySpacePixelMono-Regular");
+    -unity-font-style: bold-and-italic;
+    font-size: 24px;
+    min-width: 224px;
+    -unity-background-image-tint-color: rgba(255, 119, 228, 0.78);
+    background-color: rgba(188, 188, 188, 0);
+    border-left-color: rgba(149, 149, 149, 0);
+    border-right-color: rgba(149, 149, 149, 0);
+    border-top-color: rgba(149, 149, 149, 0);
+    border-bottom-color: rgba(149, 149, 149, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+}

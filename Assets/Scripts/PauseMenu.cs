@@ -8,8 +8,11 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private UIDocument uiDocument;
     private VisualElement pausePanel;
     private VisualElement gameOverPanel;
+    private VisualElement howToPlayPanel;
 
     private Label pauseText;
+    private Label settingLabel;
+    private Label howToPlayLabel;
     private Label gameOverText;
 
     private Button pauseResumeButton;
@@ -17,6 +20,11 @@ public class PauseMenu : MonoBehaviour
     private Button pauseSettingButton;
     private Button pauseCloseButton;
     private Button pauseExitButton;
+
+    private Button infoButton;
+    private Button playButton;
+    private Button howToPlayCloseButton;
+    private bool openedFromPause = false;
 
     private Button gameOverRestartButton;
     private Button gameOverSettingButton;
@@ -29,9 +37,12 @@ public class PauseMenu : MonoBehaviour
     private Obstacle getObstacle;
     private SettingsMenu settingsMenu;
 
+    private const string HOW_TO_PLAY_KEY = "HasSeenHowToPlay";
+    public bool IsHowToPlayOpen => howToPlayPanel != null && howToPlayPanel.style.display == DisplayStyle.Flex;
+
     private void Awake()
     {
-        if (uiDocument == null) 
+        if (uiDocument == null)
         {
             uiDocument = GetComponent<UIDocument>();
         }
@@ -46,32 +57,59 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         VisualElement root = uiDocument.rootVisualElement;
 
-        pausePanel      = root.Q<VisualElement>("PausePanel");
-        gameOverPanel   = root.Q<VisualElement>("GameOverPanel");
+        howToPlayPanel = root.Q<VisualElement>("HowToPlayPanel");
+        pausePanel = root.Q<VisualElement>("PausePanel");
+        gameOverPanel = root.Q<VisualElement>("GameOverPanel");
 
-        pauseText       = root.Q<Label>("PauseLabel");
-        gameOverText    = root.Q<Label>("GameOverLabel");
+        pauseText = root.Q<Label>("PauseLabel");
+        settingLabel = root.Q<Label>("SettingLabel");
+        howToPlayLabel = root.Q<Label>("HowToPlayLabel");
+        gameOverText = root.Q<Label>("GameOverLabel");
 
-        pausePanel.style.display    = DisplayStyle.None;
-        gameOverPanel.style.display = DisplayStyle.None;
+        if (pausePanel != null)
+        {
+            pausePanel.style.display = DisplayStyle.None;
+            infoButton = pausePanel.Q<Button>("InfoButton");
+            pauseResumeButton = pausePanel.Q<Button>("ResumeButton");
+            pauseRestartButton = pausePanel.Q<Button>("RestartButton");
+            pauseSettingButton = pausePanel.Q<Button>("SettingButton");
+            pauseCloseButton = pausePanel.Q<Button>("CloseButton");
+            pauseExitButton = pausePanel.Q<Button>("ExitButton");
+        }
 
-        pauseResumeButton   = pausePanel.Q<Button>("ResumeButton");
-        pauseRestartButton  = pausePanel.Q<Button>("RestartButton");
-        pauseSettingButton  = pausePanel.Q<Button>("SettingButton");
-        pauseCloseButton    = pausePanel.Q<Button>("CloseButton");
-        pauseExitButton     = pausePanel.Q<Button>("ExitButton");
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.style.display = DisplayStyle.None;
+            gameOverRestartButton = gameOverPanel.Q<Button>("RestartButton");
+            gameOverExitButton = gameOverPanel.Q<Button>("ExitButton");
+        }
 
-        gameOverRestartButton   = gameOverPanel.Q<Button>("RestartButton");
-        gameOverExitButton      = gameOverPanel.Q<Button>("ExitButton");
+        if (howToPlayPanel != null)
+        {
+            howToPlayPanel.style.display = DisplayStyle.None;
+            playButton = howToPlayPanel.Q<Button>("PlayButton");
+            howToPlayCloseButton = howToPlayPanel.Q<Button>("CloseButton");
+        }
 
-        pauseResumeButton.clicked   += ResumeGame;
-        pauseRestartButton.clicked  += RestartGame;
-        pauseSettingButton.clicked  += OpenSettings;
-        pauseCloseButton.clicked    += ResumeGame;
-        pauseExitButton.clicked     += ExitGame;
+        if (pauseResumeButton != null) pauseResumeButton.clicked += ResumeGame;
+        if (pauseRestartButton != null) pauseRestartButton.clicked += RestartGame;
+        if (pauseSettingButton != null) pauseSettingButton.clicked += OpenSettings;
+        if (pauseCloseButton != null) pauseCloseButton.clicked += ResumeGame;
+        if (pauseExitButton != null) pauseExitButton.clicked += ExitGame;
 
-        gameOverRestartButton.clicked   += RestartGame;
-        gameOverExitButton.clicked      += ExitGame;
+        if (gameOverRestartButton != null) gameOverRestartButton.clicked += RestartGame;
+        if (gameOverExitButton != null) gameOverExitButton.clicked += ExitGame;
+
+        if (infoButton != null) infoButton.clicked += OpenHowToPlayFromPause;
+        if (playButton != null) playButton.clicked += CloseHowToPlay;
+        if (howToPlayCloseButton != null) howToPlayCloseButton.clicked += CloseHowToPlay;
+
+        if (PlayerPrefs.GetInt(HOW_TO_PLAY_KEY, 0) == 0 && howToPlayPanel != null)
+        {
+            openedFromPause = false;
+            howToPlayPanel.style.display = DisplayStyle.Flex;
+            Time.timeScale = 0f;
+        }
     }
 
     void Update()
@@ -79,7 +117,9 @@ public class PauseMenu : MonoBehaviour
         if (isPaused && pauseText != null)
         {
             PlayerController.BlinkText(pauseText, 0.5f);
-        } 
+            PlayerController.BlinkText(settingLabel, 0.5f);
+            PlayerController.BlinkText(howToPlayLabel, 0.5f);
+        }
         else if (isGameOver && gameOverText != null)
         {
             PlayerController.BlinkText(gameOverText, 0.5f);
@@ -87,14 +127,43 @@ public class PauseMenu : MonoBehaviour
 
         if (isGameOver) return;
 
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) 
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (settingsMenu != null && settingsMenu.IsOpen)
+            if (IsHowToPlayOpen)
+            {
+                if (openedFromPause) CloseHowToPlay();
+            }
+            else if (settingsMenu != null && settingsMenu.IsOpen)
                 settingsMenu.BackButton();
-            else if(isPaused)
+            else if (isPaused)
                 ResumeGame();
             else
                 PauseGame();
+        }
+    }
+
+    private void OpenHowToPlayFromPause()
+    {
+        openedFromPause = true;
+        if (pausePanel != null) pausePanel.style.display = DisplayStyle.None;
+        if (howToPlayPanel != null) howToPlayPanel.style.display = DisplayStyle.Flex;
+    }
+
+    private void CloseHowToPlay()
+    {
+        if (howToPlayPanel != null)
+            howToPlayPanel.style.display = DisplayStyle.None;
+
+        if (openedFromPause)
+        {
+            openedFromPause = false;
+            if (pausePanel != null) pausePanel.style.display = DisplayStyle.Flex;
+        }
+        else
+        {
+            PlayerPrefs.SetInt(HOW_TO_PLAY_KEY, 1);
+            PlayerPrefs.Save();
+            Time.timeScale = 1f;
         }
     }
 
@@ -127,7 +196,7 @@ public class PauseMenu : MonoBehaviour
         isGameOver = false;
         Time.timeScale = 1f;
 
-        pausePanel.style.display = DisplayStyle.None;        
+        pausePanel.style.display = DisplayStyle.None;
         gameOverPanel.style.display = DisplayStyle.None;
 
         foreach (Obstacle obs in FindObjectsByType<Obstacle>(FindObjectsSortMode.None))
@@ -156,7 +225,7 @@ public class PauseMenu : MonoBehaviour
     {
         if (isGameOver)
             gameOverPanel.style.display = DisplayStyle.Flex;
-        else if(isPaused) 
+        else if (isPaused)
             pausePanel.style.display = DisplayStyle.Flex;
     }
 
@@ -167,14 +236,17 @@ public class PauseMenu : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (pauseResumeButton   != null) pauseResumeButton.clicked  -= ResumeGame;
-        if (pauseRestartButton  != null) pauseRestartButton.clicked -= RestartGame;
-        if (pauseSettingButton  != null) pauseSettingButton.clicked -= OpenSettings;
-        if (pauseCloseButton    != null) pauseSettingButton.clicked -= ResumeGame;
-        if (pauseExitButton     != null) pauseExitButton.clicked    -= ExitGame;
+        if (pauseResumeButton != null) pauseResumeButton.clicked -= ResumeGame;
+        if (pauseRestartButton != null) pauseRestartButton.clicked -= RestartGame;
+        if (pauseSettingButton != null) pauseSettingButton.clicked -= OpenSettings;
+        if (pauseCloseButton != null) pauseCloseButton.clicked -= ResumeGame;
+        if (pauseExitButton != null) pauseExitButton.clicked -= ExitGame;
 
-        if (gameOverRestartButton   != null) gameOverRestartButton.clicked  -= RestartGame;
-        if (gameOverExitButton      != null) gameOverExitButton.clicked     -= ExitGame;
+        if (gameOverRestartButton != null) gameOverRestartButton.clicked -= RestartGame;
+        if (gameOverExitButton != null) gameOverExitButton.clicked -= ExitGame;
+
+        if (infoButton != null) infoButton.clicked -= OpenHowToPlayFromPause;
+        if (playButton != null) playButton.clicked -= CloseHowToPlay;
+        if (howToPlayCloseButton != null) howToPlayCloseButton.clicked -= CloseHowToPlay;
     }
-
 }
