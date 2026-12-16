@@ -417,6 +417,8 @@ GameObject:
   - component: {fileID: 354728326}
   - component: {fileID: 354728328}
   - component: {fileID: 354728329}
+  - component: {fileID: 354728331}
+  - component: {fileID: 354728330}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -486,6 +488,119 @@ MonoBehaviour:
   uiDocument: {fileID: 354728326}
   bgmAudioSource: {fileID: 464552903}
   playerController: {fileID: 438571428}
+--- !u!114 &354728330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354728325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd4cd639fe56e7e4b9efa614a4e0caf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: e7cfb188a0283664eab6d2f61042f2e9, type: 3}
+  hoverClip: {fileID: 8300000, guid: 345959c913bce5447bdb9fd7b3b69716, type: 3}
+  clickVolumeScale: 1
+  hoverVolumeScale: 0.5
+--- !u!82 &354728331
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354728325}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &366779785
 GameObject:
   m_ObjectHideFlags: 0
@@ -617,6 +732,7 @@ MonoBehaviour:
   thrustForce: 10
   maxSpeed: 5
   boostThrustForce: 8
+  brakeForce: 2.5
   boostMaxSpeed: 14
   glideForce: 0.8
   boosterFlame: {fileID: 1192804831}
@@ -1624,7 +1740,7 @@ Transform:
   m_GameObject: {fileID: 1476215180}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: -1.25, z: 0}
   m_LocalScale: {x: 6.028743, y: 6.028743, z: 6.028743}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -2202,7 +2318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2385473594206874785, guid: 6fe3301632bbf8b46ac1241bd9de5415, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5989120821255633921, guid: 6fe3301632bbf8b46ac1241bd9de5415, type: 3}
       propertyPath: m_SortingOrder
@@ -2226,7 +2342,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8546824416746382497, guid: 6fe3301632bbf8b46ac1241bd9de5415, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: -0.7
       objectReference: {fileID: 0}
     - target: {fileID: 8546824416746382497, guid: 6fe3301632bbf8b46ac1241bd9de5415, type: 3}
       propertyPath: m_LocalPosition.z
