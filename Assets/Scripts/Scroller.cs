@@ -12,6 +12,7 @@ public class Scroller : MonoBehaviour
 
     void Update()
     {
+        if (TimeStopController.IsTimeStopped) return;
         _renderer.material.mainTextureOffset += new Vector2(_x, _y) * Time.deltaTime;
     }
 }

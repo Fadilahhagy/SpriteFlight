@@ -183,6 +183,7 @@ public class PauseMenu : MonoBehaviour
 
     public void ShowGameOver()
     {
+        FindFirstObjectByType<TimeStopController>()?.ResetTimeStop();
         isGameOver = true;
         isPaused = false;
         Time.timeScale = 1f;
@@ -192,6 +193,7 @@ public class PauseMenu : MonoBehaviour
 
     void RestartGame()
     {
+        FindFirstObjectByType<TimeStopController>()?.ResetTimeStop();
         isPaused = false;
         isGameOver = false;
         Time.timeScale = 1f;
