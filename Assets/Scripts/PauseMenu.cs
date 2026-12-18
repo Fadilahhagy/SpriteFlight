@@ -32,6 +32,7 @@ public class PauseMenu : MonoBehaviour
 
     private bool isPaused = false;
     private bool isGameOver = false;
+    public bool IsGameOver => isGameOver;
 
     private PlayerController playerController;
     private Obstacle getObstacle;

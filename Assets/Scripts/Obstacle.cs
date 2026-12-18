@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UIElements;
 
 public class Obstacle : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class Obstacle : MonoBehaviour
     public float minSpeed = 100f;
     public float maxSpeed = 300f;
     public float maxBounceVelocity = 15f;
+    private float defaultAnimSpeed = 1f;
 
     [Header("Effects & Audio")]
     public GameObject bounceEffectPrefab;
@@ -19,9 +21,16 @@ public class Obstacle : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector3 startPos;
+    private Animator animator;
 
     void Start()
     {
+        animator = GetComponent<Animator>();
+        if (animator != null)
+        {
+            defaultAnimSpeed = animator.speed;
+        }
+
         startPos = transform.position;
         rb = GetComponent<Rigidbody2D>();
 
@@ -34,6 +43,17 @@ public class Obstacle : MonoBehaviour
 
         LaunchObstacle();
     }
+
+    private void Update()
+    {
+        if (animator != null) 
+        {
+            animator.speed = TimeStopController.IsTimeStopped ? 0f : defaultAnimSpeed;
+        }
+
+        if (TimeStopController.IsTimeStopped) return;
+    }
+
     private void PlayBounceEffect(AudioClip clip)
     {
         if (clip == null) return;

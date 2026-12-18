@@ -15,9 +15,9 @@ public class TimeStopController : MonoBehaviour
     [Header("Timing Settings")]
     [SerializeField] private float stopDuration = 3.5f;
     [SerializeField] private float cooldownDuration = 12f;
-    [SerializeField] private float expandDuration = 0.45f;
-    [SerializeField] private float shrinkDuration = 0.30f;
-    [SerializeField] private float maxRadius = 2.2f; // Cukup menutup seluruh layar 16:9 meski dari pojok
+    [SerializeField] private float expandDuration = 1f;
+    [SerializeField] private float shrinkDuration = 1f;
+    [SerializeField] private float maxRadius = 2.2f;
 
     [Header("Audio")]
     [SerializeField] private AudioSource sfxAudioSource;
@@ -25,8 +25,11 @@ public class TimeStopController : MonoBehaviour
     [SerializeField] private AudioClip timeStopClip;
     [SerializeField] private AudioClip timeResumeClip;
 
+    private PauseMenu pauseMenu;
+
     private float cooldownTimer = 0f;
     private Coroutine activeRoutine;
+    private Coroutine radiusRoutine;
 
     private static readonly int PlayerPosID = Shader.PropertyToID("_PlayerPos");
     private static readonly int RadiusID = Shader.PropertyToID("_Radius");
@@ -36,7 +39,11 @@ public class TimeStopController : MonoBehaviour
 
     public float CooldownRemaining => cooldownTimer;
     public float CooldownProgress => cooldownDuration > 0f ? 1f - (cooldownTimer / cooldownDuration) : 1f;
-    public bool IsReady => !IsTimeStopped && cooldownTimer <= 0f;
+    public bool IsReady => !IsTimeStopped && cooldownTimer <= 0f
+        && cooldownTimer <= 0f
+        && (pauseMenu == null || !pauseMenu.IsGameOver)
+        && playerTransform != null
+        && playerTransform.gameObject.activeInHierarchy;
 
     private void Awake()
     {
@@ -48,6 +55,7 @@ public class TimeStopController : MonoBehaviour
         if (playerTransform == null)
         {
             PlayerController pc = FindFirstObjectByType<PlayerController>();
+            pauseMenu = FindFirstObjectByType<PauseMenu>();
             if (pc != null) playerTransform = pc.transform;
         }
 
@@ -58,6 +66,15 @@ public class TimeStopController : MonoBehaviour
     {
         if (Time.timeScale == 0f) return;
 
+        bool isGameOver = pauseMenu != null && pauseMenu.IsGameOver;
+        bool playerAlive = playerTransform != null && playerTransform.gameObject.activeInHierarchy;
+
+        if (IsTimeStopped && (isGameOver || !playerAlive))
+        {
+            ResetTimeStop();
+            return;
+        }
+
         if (cooldownTimer > 0f)
         {
             cooldownTimer -= Time.deltaTime;
@@ -66,6 +83,10 @@ public class TimeStopController : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && IsReady)
         {
+            Debug.Log($"[TimeStop] E ditekan | gameOver={isGameOver} | playerAlive={playerAlive} | isReady={IsReady}");
+
+            if (isGameOver || !playerAlive || !IsReady) return;
+
             ActivateTimeStop();
         }
     }
@@ -83,7 +104,6 @@ public class TimeStopController : MonoBehaviour
         IsTimeStopped = true;
         cooldownTimer = cooldownDuration;
 
-        // 1. Putar SFX Za Warudo & turunkan pitch BGM
         float sfxVol = PlayerPrefs.GetInt("SfxVolume", 80) / 100f;
         if (sfxAudioSource != null && timeStopClip != null)
             sfxAudioSource.PlayOneShot(timeStopClip, sfxVol);
@@ -92,16 +112,14 @@ public class TimeStopController : MonoBehaviour
         if (bgmAudioSource != null)
         {
             originalBgmPitch = bgmAudioSource.pitch;
-            bgmAudioSource.pitch = 0.45f;
+            bgmAudioSource.pitch = 0.2f;
         }
 
-        // 2. Bekukan semua Obstacle
         FreezeAllObstacles();
 
-        // 3. Animasi lingkaran hitam-putih membesar dari posisi pesawat
-        yield return StartCoroutine(AnimateShockwaveRadius(0f, maxRadius, expandDuration));
+        radiusRoutine = StartCoroutine(AnimateShockwaveRadius(0f, maxRadius, expandDuration));
+        yield return radiusRoutine;
 
-        // 4. Tahan sisa durasi waktu berhenti
         float remainingHold = Mathf.Max(0f, stopDuration - expandDuration);
         float elapsed = 0f;
         while (elapsed < remainingHold)
@@ -115,11 +133,11 @@ public class TimeStopController : MonoBehaviour
             yield return null;
         }
 
-        // 5. Putar SFX waktu berjalan kembali & susutkan lingkaran ke arah pesawat
         if (sfxAudioSource != null && timeResumeClip != null)
             sfxAudioSource.PlayOneShot(timeResumeClip, sfxVol);
 
-        yield return StartCoroutine(AnimateShockwaveRadius(maxRadius, 0f, shrinkDuration));
+        radiusRoutine = StartCoroutine(AnimateShockwaveRadius(maxRadius, 0f, shrinkDuration));
+        yield return radiusRoutine;
 
         if (bgmAudioSource != null)
             bgmAudioSource.pitch = originalBgmPitch;
@@ -148,7 +166,6 @@ public class TimeStopController : MonoBehaviour
                 KeepNewObstaclesFrozen();
                 UpdatePlayerViewportPos();
 
-                // Ease-out quad agar ledakan awal terasa cepat dan bertenaga
                 float progress = Mathf.Clamp01(t / duration);
                 float eased = 1f - (1f - progress) * (1f - progress);
                 zaWarudoMaterial.SetFloat(RadiusID, Mathf.Lerp(fromRadius, toRadius, eased));
@@ -224,6 +241,11 @@ public class TimeStopController : MonoBehaviour
         {
             StopCoroutine(activeRoutine);
             activeRoutine = null;
+        }
+        if (radiusRoutine != null)
+        {
+            StopCoroutine (radiusRoutine);
+            radiusRoutine = null;
         }
 
         IsTimeStopped = false;
