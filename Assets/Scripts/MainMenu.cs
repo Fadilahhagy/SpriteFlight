@@ -22,6 +22,7 @@ public class MainMenu : MonoBehaviour
 
     private VisualElement settingsPanel;
     private Label gameLabel;
+    private Label versionLabel;
 
     private Button startGameButton;
     private Button settingButton;
@@ -62,10 +63,12 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
+
         Time.timeScale = 1f;
 
         VisualElement root = uiDocument.rootVisualElement;
 
+        versionLabel = root.Q<Label>("VersionLabel");
         gameLabel = root.Q<Label>("GameLabel") ?? root.Q<Label>("MenuLabel");
         startGameButton = root.Q<Button>("StartButton") ?? root.Q<Button>("StartLabel");
         settingButton = root.Q<Button>("SettingButton") ?? root.Q<Button>("SettingLabel");
@@ -124,6 +127,11 @@ public class MainMenu : MonoBehaviour
             originalTitle = string.IsNullOrEmpty(gameLabel.text) ? "SPACE EVADER" : gameLabel.text;
             ResetTitleVisual();
             glitchCoroutine = StartCoroutine(GlitchTitleRoutine());
+        }
+
+        if (versionLabel != null)
+        {
+            versionLabel.text = $"v{Application.version}";
         }
     }
 
