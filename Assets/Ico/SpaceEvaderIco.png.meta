@@ -1,0 +1,3458 @@
+fileFormatVersion: 2
+guid: fadc84ae991fdb349a31a7257299dd2d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8683539544435811830
+    second: SpaceEvaderIco_0
+  - first:
+      213: -2671518933087815742
+    second: SpaceEvaderIco_1
+  - first:
+      213: -7165844709432192929
+    second: SpaceEvaderIco_2
+  - first:
+      213: 969345720027934120
+    second: SpaceEvaderIco_3
+  - first:
+      213: -5674845624037817343
+    second: SpaceEvaderIco_4
+  - first:
+      213: 2992664809779742395
+    second: SpaceEvaderIco_5
+  - first:
+      213: -3873014833906387241
+    second: SpaceEvaderIco_6
+  - first:
+      213: -6708919546432975175
+    second: SpaceEvaderIco_7
+  - first:
+      213: -4351365809999654672
+    second: SpaceEvaderIco_8
+  - first:
+      213: 6338296094604744970
+    second: SpaceEvaderIco_9
+  - first:
+      213: -8002984743264118910
+    second: SpaceEvaderIco_10
+  - first:
+      213: -8936340885777991871
+    second: SpaceEvaderIco_11
+  - first:
+      213: 739383902611699871
+    second: SpaceEvaderIco_12
+  - first:
+      213: -1050860115526076860
+    second: SpaceEvaderIco_13
+  - first:
+      213: 8046260975543018999
+    second: SpaceEvaderIco_14
+  - first:
+      213: 9204189634631316595
+    second: SpaceEvaderIco_15
+  - first:
+      213: 9190353639330904224
+    second: SpaceEvaderIco_16
+  - first:
+      213: -3264980600334696458
+    second: SpaceEvaderIco_17
+  - first:
+      213: 4835659983128559505
+    second: SpaceEvaderIco_18
+  - first:
+      213: -9140909720828715724
+    second: SpaceEvaderIco_19
+  - first:
+      213: 3706851090153678618
+    second: SpaceEvaderIco_20
+  - first:
+      213: 3496730434425498354
+    second: SpaceEvaderIco_21
+  - first:
+      213: 791892499220251194
+    second: SpaceEvaderIco_22
+  - first:
+      213: -644756518282779476
+    second: SpaceEvaderIco_23
+  - first:
+      213: 8134048010499465874
+    second: SpaceEvaderIco_24
+  - first:
+      213: -2246478440453849506
+    second: SpaceEvaderIco_25
+  - first:
+      213: 2745436804395033344
+    second: SpaceEvaderIco_26
+  - first:
+      213: 7218219860454613422
+    second: SpaceEvaderIco_27
+  - first:
+      213: -6349829068925653580
+    second: SpaceEvaderIco_28
+  - first:
+      213: 7297570931050310547
+    second: SpaceEvaderIco_29
+  - first:
+      213: 8875709338558739874
+    second: SpaceEvaderIco_30
+  - first:
+      213: 5510179626256369347
+    second: SpaceEvaderIco_31
+  - first:
+      213: -3162663493178229327
+    second: SpaceEvaderIco_32
+  - first:
+      213: -3759184953646980556
+    second: SpaceEvaderIco_33
+  - first:
+      213: -5875337649054986578
+    second: SpaceEvaderIco_34
+  - first:
+      213: 283476551720851171
+    second: SpaceEvaderIco_35
+  - first:
+      213: 7644274879444384614
+    second: SpaceEvaderIco_36
+  - first:
+      213: 7125983634776303557
+    second: SpaceEvaderIco_37
+  - first:
+      213: 408213594890326110
+    second: SpaceEvaderIco_38
+  - first:
+      213: -2586539263765489457
+    second: SpaceEvaderIco_39
+  - first:
+      213: 8219572826368220093
+    second: SpaceEvaderIco_40
+  - first:
+      213: -3440163412085696950
+    second: SpaceEvaderIco_41
+  - first:
+      213: -5676936718955605899
+    second: SpaceEvaderIco_42
+  - first:
+      213: -7210431319885153988
+    second: SpaceEvaderIco_43
+  - first:
+      213: 4232286870465036198
+    second: SpaceEvaderIco_44
+  - first:
+      213: -7557755963934402019
+    second: SpaceEvaderIco_45
+  - first:
+      213: -8551039270358482919
+    second: SpaceEvaderIco_46
+  - first:
+      213: 9157238188458875012
+    second: SpaceEvaderIco_47
+  - first:
+      213: -476398106054241043
+    second: SpaceEvaderIco_48
+  - first:
+      213: -5853890333527133060
+    second: SpaceEvaderIco_49
+  - first:
+      213: 5292185863055060381
+    second: SpaceEvaderIco_50
+  - first:
+      213: -6544828310798462669
+    second: SpaceEvaderIco_51
+  - first:
+      213: 427693236722231884
+    second: SpaceEvaderIco_52
+  - first:
+      213: 2431005110561465203
+    second: SpaceEvaderIco_53
+  - first:
+      213: 1122384238792768525
+    second: SpaceEvaderIco_54
+  - first:
+      213: 3844711845681397925
+    second: SpaceEvaderIco_55
+  - first:
+      213: 4982981238967892056
+    second: SpaceEvaderIco_56
+  - first:
+      213: -5334785266721058090
+    second: SpaceEvaderIco_57
+  - first:
+      213: 4547159697747174079
+    second: SpaceEvaderIco_58
+  - first:
+      213: 985426851294085525
+    second: SpaceEvaderIco_59
+  - first:
+      213: -673970890806287638
+    second: SpaceEvaderIco_60
+  - first:
+      213: 5411895469549797935
+    second: SpaceEvaderIco_61
+  - first:
+      213: 5211161803038301479
+    second: SpaceEvaderIco_62
+  - first:
+      213: -6585173412879777436
+    second: SpaceEvaderIco_63
+  - first:
+      213: 1718018604651186938
+    second: SpaceEvaderIco_64
+  - first:
+      213: 8838605120672692161
+    second: SpaceEvaderIco_65
+  - first:
+      213: 784646110622763358
+    second: SpaceEvaderIco_66
+  - first:
+      213: -7949571367250379892
+    second: SpaceEvaderIco_67
+  - first:
+      213: -3935975889330580344
+    second: SpaceEvaderIco_68
+  - first:
+      213: -5719784268179985502
+    second: SpaceEvaderIco_69
+  - first:
+      213: -2221444235099822482
+    second: SpaceEvaderIco_70
+  - first:
+      213: 1235214666334813348
+    second: SpaceEvaderIco_71
+  - first:
+      213: -2761410777963086936
+    second: SpaceEvaderIco_72
+  - first:
+      213: -3592159593318116794
+    second: SpaceEvaderIco_73
+  - first:
+      213: -6574995196445596756
+    second: SpaceEvaderIco_74
+  - first:
+      213: -2454076480350991463
+    second: SpaceEvaderIco_75
+  - first:
+      213: 8681293092105160011
+    second: SpaceEvaderIco_76
+  - first:
+      213: -602699735377302986
+    second: SpaceEvaderIco_77
+  - first:
+      213: 5414604060001514190
+    second: SpaceEvaderIco_78
+  - first:
+      213: 6487375822830657684
+    second: SpaceEvaderIco_79
+  - first:
+      213: 805962822137572828
+    second: SpaceEvaderIco_80
+  - first:
+      213: -1298320058711494910
+    second: SpaceEvaderIco_81
+  - first:
+      213: 4997032363746728942
+    second: SpaceEvaderIco_82
+  - first:
+      213: -1182785063733512450
+    second: SpaceEvaderIco_83
+  - first:
+      213: -5000671171928888685
+    second: SpaceEvaderIco_84
+  - first:
+      213: -5853937610551836393
+    second: SpaceEvaderIco_85
+  - first:
+      213: 8326660306217014562
+    second: SpaceEvaderIco_86
+  - first:
+      213: -2141957424450476485
+    second: SpaceEvaderIco_87
+  - first:
+      213: -5786011338792228643
+    second: SpaceEvaderIco_88
+  - first:
+      213: 1622869425269284191
+    second: SpaceEvaderIco_89
+  - first:
+      213: -4308307375284569939
+    second: SpaceEvaderIco_90
+  - first:
+      213: 1393351532641103165
+    second: SpaceEvaderIco_91
+  - first:
+      213: -3335451796983894491
+    second: SpaceEvaderIco_92
+  - first:
+      213: -2376448738806759754
+    second: SpaceEvaderIco_93
+  - first:
+      213: -5488751746633129549
+    second: SpaceEvaderIco_94
+  - first:
+      213: 4547202376617494576
+    second: SpaceEvaderIco_95
+  - first:
+      213: -5779094247880661754
+    second: SpaceEvaderIco_96
+  - first:
+      213: 8668207477623114103
+    second: SpaceEvaderIco_97
+  - first:
+      213: 8731778599215498841
+    second: SpaceEvaderIco_98
+  - first:
+      213: 83014185968235171
+    second: SpaceEvaderIco_99
+  - first:
+      213: 2453305701344907079
+    second: SpaceEvaderIco_100
+  - first:
+      213: 3300413796326702581
+    second: SpaceEvaderIco_101
+  - first:
+      213: 5996338930249114828
+    second: SpaceEvaderIco_102
+  - first:
+      213: 6804477422650801941
+    second: SpaceEvaderIco_103
+  - first:
+      213: -3102913149694811948
+    second: SpaceEvaderIco_104
+  - first:
+      213: 954180404798075796
+    second: SpaceEvaderIco_105
+  - first:
+      213: 2838463609814371667
+    second: SpaceEvaderIco_106
+  - first:
+      213: -7796871498325275138
+    second: SpaceEvaderIco_107
+  - first:
+      213: 1939037205960883619
+    second: SpaceEvaderIco_108
+  - first:
+      213: -5750219107879222900
+    second: SpaceEvaderIco_109
+  - first:
+      213: -4309117943121597633
+    second: SpaceEvaderIco_110
+  - first:
+      213: 7877980364916034602
+    second: SpaceEvaderIco_111
+  - first:
+      213: 2051470584044064714
+    second: SpaceEvaderIco_112
+  - first:
+      213: 3899598246118196992
+    second: SpaceEvaderIco_113
+  - first:
+      213: -8526557371512836406
+    second: SpaceEvaderIco_114
+  - first:
+      213: -8004022172799199615
+    second: SpaceEvaderIco_115
+  - first:
+      213: -217125368899909499
+    second: SpaceEvaderIco_116
+  - first:
+      213: 1739016773022165817
+    second: SpaceEvaderIco_117
+  - first:
+      213: -4970509205567567422
+    second: SpaceEvaderIco_118
+  - first:
+      213: 2430922770961856898
+    second: SpaceEvaderIco_119
+  - first:
+      213: 3787236916118252381
+    second: SpaceEvaderIco_120
+  - first:
+      213: 2655066192129867280
+    second: SpaceEvaderIco_121
+  - first:
+      213: 4220225734246063923
+    second: SpaceEvaderIco_122
+  - first:
+      213: 1078714526735212876
+    second: SpaceEvaderIco_123
+  - first:
+      213: -6114696655139006615
+    second: SpaceEvaderIco_124
+  - first:
+      213: 8345194084901748313
+    second: SpaceEvaderIco_125
+  - first:
+      213: -6668732122877744220
+    second: SpaceEvaderIco_126
+  - first:
+      213: -5372941417576218626
+    second: SpaceEvaderIco_127
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpaceEvaderIco_0
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 0
+        width: 1899
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f567235531228870800000000000000
+      internalID: 8683539544435811830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_1
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 2033
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c7f1964fabdcead0800000000000000
+      internalID: -2671518933087815742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_2
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 2042
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f509eaaf33ecd8c90800000000000000
+      internalID: -7165844709432192929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_3
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 2032
+        width: 28
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad6fcaebcec37d00800000000000000
+      internalID: 969345720027934120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_4
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 2037
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104cb08b8f5ee31b0800000000000000
+      internalID: -5674845624037817343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_5
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 2017
+        width: 88
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6cbb6e9c4188920800000000000000
+      internalID: 2992664809779742395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_6
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 2034
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6f0375789404ac0800000000000000
+      internalID: -3873014833906387241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_7
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 2026
+        width: 10
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be0038c73125e2a0800000000000000
+      internalID: -6708919546432975175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_8
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 2036
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0d03fa9d7dc93c0800000000000000
+      internalID: -4351365809999654672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_9
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 2037
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a09592067b626f750800000000000000
+      internalID: 6338296094604744970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_10
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 2038
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2871fd217cfafe090800000000000000
+      internalID: -8002984743264118910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_11
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 2027
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1473767af4dbbf380800000000000000
+      internalID: -8936340885777991871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_12
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 2041
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98ffc3fdb1d24a00800000000000000
+      internalID: 739383902611699871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_13
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 2030
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4463179ea489a61f0800000000000000
+      internalID: -1050860115526076860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_14
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 2022
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f56451f9bf0aaf60800000000000000
+      internalID: 8046260975543018999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_15
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 2022
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3743881f4b9dbbf70800000000000000
+      internalID: 9204189634631316595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_16
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 2024
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8798041f1ba8f70800000000000000
+      internalID: 9190353639330904224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_17
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 2018
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff328e417570b2d0800000000000000
+      internalID: -3264980600334696458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_18
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 2015
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ff2fc5227bb1340800000000000000
+      internalID: 4835659983128559505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_19
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 2011
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43dd61e1a07f42180800000000000000
+      internalID: -9140909720828715724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_20
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 2013
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1721ef3d61617330800000000000000
+      internalID: 3706851090153678618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_21
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 2016
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2faaa3bbdc1e68030800000000000000
+      internalID: 3496730434425498354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_22
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 2005
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32c15c480e5dfa00800000000000000
+      internalID: 791892499220251194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_23
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 2008
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca42329dc5d5d07f0800000000000000
+      internalID: -644756518282779476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_24
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 2008
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2922bcbc191f1e070800000000000000
+      internalID: 8134048010499465874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_25
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 2001
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ebc21c2c7e2d0e0800000000000000
+      internalID: -2246478440453849506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_26
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 138
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003ef374a30c91620800000000000000
+      internalID: 2745436804395033344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_27
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 137
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1211528b44c2460800000000000000
+      internalID: 7218219860454613422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_28
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 138
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bdac3aca10e0e7a0800000000000000
+      internalID: -6349829068925653580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_29
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 137
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b687cf81e264560800000000000000
+      internalID: 7297570931050310547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_30
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 137
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5396e2e9adc2b70800000000000000
+      internalID: 8875709338558739874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_31
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 138
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c60b970d27187c40800000000000000
+      internalID: 5510179626256369347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_32
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 130
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bdf3093f46fb14d0800000000000000
+      internalID: -3162663493178229327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_33
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 130
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432e0e0a331b4dbc0800000000000000
+      internalID: -3759184953646980556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_34
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 116
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae499c798b967ea0800000000000000
+      internalID: -5875337649054986578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_35
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 96
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6597ffb6c1fe300800000000000000
+      internalID: 283476551720851171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_36
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 97
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b79b2708be51a60800000000000000
+      internalID: 7644274879444384614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_37
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 91
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7a61a5c5494e260800000000000000
+      internalID: 7125983634776303557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_38
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 100
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e505ceb0a144aa500800000000000000
+      internalID: 408213594890326110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_39
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 77
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc858a16e34ca1cd0800000000000000
+      internalID: -2586539263765489457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_40
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 78
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb9129bfe9c11270800000000000000
+      internalID: 8219572826368220093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_41
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 84
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a46165d7a951240d0800000000000000
+      internalID: -3440163412085696950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_42
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 86
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570974eb1287731b0800000000000000
+      internalID: -5676936718955605899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_43
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 75
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39f4e4cae66feb90800000000000000
+      internalID: -7210431319885153988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_44
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 85
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af3e9d2c7a1cba30800000000000000
+      internalID: 4232286870465036198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_45
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 69
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a99965ef47d1790800000000000000
+      internalID: -7557755963934402019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_46
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 72
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9100ed5c61b945980800000000000000
+      internalID: -8551039270358482919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_47
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 76
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4889bb28d9b051f70800000000000000
+      internalID: 9157238188458875012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_48
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 77
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4d7f4527e7369f0800000000000000
+      internalID: -476398106054241043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_49
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 78
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74b504c1cdc2cea0800000000000000
+      internalID: -5853890333527133060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_50
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 62
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9dadb4d00f917940800000000000000
+      internalID: 5292185863055060381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_51
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 63
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33110fac3591c25a0800000000000000
+      internalID: -6544828310798462669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_52
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 67
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a6aa79bb87fe500800000000000000
+      internalID: 427693236722231884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_53
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 53
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373ec2e944aacb120800000000000000
+      internalID: 2431005110561465203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_54
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 32
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c7dbeb482839f00800000000000000
+      internalID: 1122384238792768525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_55
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 51
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a08391bd092b5530800000000000000
+      internalID: 3844711845681397925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_56
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 59
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858fd1f290b172540800000000000000
+      internalID: 4982981238967892056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_57
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 59
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d29a18901907f5b0800000000000000
+      internalID: -5334785266721058090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_58
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 43
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2613937a1ca1f30800000000000000
+      internalID: 4547159697747174079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_59
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 43
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591048f0080fcad00800000000000000
+      internalID: 985426851294085525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_60
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 44
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae2a980bb0395a6f0800000000000000
+      internalID: -673970890806287638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_61
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 42
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22cf00914aea1b40800000000000000
+      internalID: 5411895469549797935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_62
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 48
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d9e29cc04c15840800000000000000
+      internalID: 5211161803038301479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_63
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 44
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46144f4bba3cc94a0800000000000000
+      internalID: -6585173412879777436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_64
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 0
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa0fb781d0a7d710800000000000000
+      internalID: 1718018604651186938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_65
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 38
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7f4af378809aa70800000000000000
+      internalID: 8838605120672692161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_66
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 36
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59cf0afa7f93ea00800000000000000
+      internalID: 784646110622763358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_67
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 34
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8bbc6ac5f27da190800000000000000
+      internalID: -7949571367250379892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_68
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 32
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884d2f748ca9069c0800000000000000
+      internalID: -3935975889330580344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_69
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 29
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aba347438e3f90b0800000000000000
+      internalID: -5719784268179985502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_70
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 34
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e662986ec38db21e0800000000000000
+      internalID: -2221444235099822482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_71
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 37
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac3d30d13d542110800000000000000
+      internalID: 1235214666334813348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_72
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 26
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab339c278f7da9d0800000000000000
+      internalID: -2761410777963086936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_73
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 22
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64213c7c1e5162ec0800000000000000
+      internalID: -3592159593318116794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_74
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 24
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca3e5f364bce0c4a0800000000000000
+      internalID: -6574995196445596756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_75
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 14
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99bc901817e51fdd0800000000000000
+      internalID: -2454076480350991463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_76
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 23
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b450bf162162a7870800000000000000
+      internalID: 8681293092105160011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_77
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a2d9ea8c7c2a7f0800000000000000
+      internalID: -602699735377302986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_78
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 22
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec237cb64b9842b40800000000000000
+      internalID: 5414604060001514190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_79
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 0
+        width: 52
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 490674470f9c70a50800000000000000
+      internalID: 6487375822830657684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_80
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 25
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd6ea3aaea5f2b00800000000000000
+      internalID: 805962822137572828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_81
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 6
+        width: 32
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20facbf09c07bfde0800000000000000
+      internalID: -1298320058711494910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_82
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 16
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb114c9576095540800000000000000
+      internalID: 4997032363746728942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_83
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 22
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6b68e4047e59fe0800000000000000
+      internalID: -1182785063733512450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_84
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 10
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a64a6501c0a9ab0800000000000000
+      internalID: -5000671171928888685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_85
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 28
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71142c932c2a2cea0800000000000000
+      internalID: -5853937610551836393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_86
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 26
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22519659e6d3e8370800000000000000
+      internalID: 8326660306217014562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_87
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 21
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b366e9f221d3642e0800000000000000
+      internalID: -2141957424450476485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_88
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd828ecc755f3bfa0800000000000000
+      internalID: -5786011338792228643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_89
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 19
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d940ad427958610800000000000000
+      internalID: 1622869425269284191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_90
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 22
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da8b7f0c441d534c0800000000000000
+      internalID: -4308307375284569939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_91
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 10
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3da15e26dd265310800000000000000
+      internalID: 1393351532641103165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_92
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 9
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e265b334816b1d0800000000000000
+      internalID: -3335451796983894491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_93
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 5
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be7f788678250fd0800000000000000
+      internalID: -2376448738806759754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_94
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 9
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b1a0a9fd5904d3b0800000000000000
+      internalID: -5488751746633129549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_95
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 20
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038091c2878ea1f30800000000000000
+      internalID: 4547202376617494576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_96
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605e19786688ccfa0800000000000000
+      internalID: -5779094247880661754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_97
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 20
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7794c1756c8ab4870800000000000000
+      internalID: 8668207477623114103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_98
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 11
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956099f7f528d2970800000000000000
+      internalID: 8731778599215498841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_99
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 13
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a274f956fce62100800000000000000
+      internalID: 83014185968235171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_100
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 0
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f8a168984eb0220800000000000000
+      internalID: 2453305701344907079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_101
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 11
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fdf9d58cdc6dcd20800000000000000
+      internalID: 3300413796326702581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_102
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc42852bc76473350800000000000000
+      internalID: 5996338930249114828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_103
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 6
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f344b0a2c5e6e50800000000000000
+      internalID: 6804477422650801941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_104
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 10
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d06d872eec30f4d0800000000000000
+      internalID: -3102913149694811948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_105
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493b0afc50eed3d00800000000000000
+      internalID: 954180404798075796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_106
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 12
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dcbd24d9f346720800000000000000
+      internalID: 2838463609814371667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_107
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 0
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd44fe8ea2fbc390800000000000000
+      internalID: -7796871498325275138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_108
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 7
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad709bb018d8ea10800000000000000
+      internalID: 1939037205960883619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_109
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 0
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c810236ff2e1330b0800000000000000
+      internalID: -5750219107879222900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_110
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 0
+        width: 13
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ba9f8bf00f234c0800000000000000
+      internalID: -4309117943121597633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_111
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c825e0765345d60800000000000000
+      internalID: 7877980364916034602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_112
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf0c1580a9487c10800000000000000
+      internalID: 2051470584044064714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_113
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 0
+        width: 33
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0078c92a1f72e1630800000000000000
+      internalID: 3899598246118196992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_114
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 0
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace2df90f359ba980800000000000000
+      internalID: -8526557371512836406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_115
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 0
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18614ffad300ce090800000000000000
+      internalID: -8004022172799199615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_116
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 0
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588cefa90ad9cfcf0800000000000000
+      internalID: -217125368899909499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_117
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 1
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93bae669a8a322810800000000000000
+      internalID: 1739016773022165817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_118
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c906516634350bb0800000000000000
+      internalID: -4970509205567567422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_119
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289f69f616f5cb120800000000000000
+      internalID: 2430922770961856898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_120
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b6979d8e7fe8430800000000000000
+      internalID: 3787236916118252381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_121
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 0
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ebc0572a0b8d420800000000000000
+      internalID: 2655066192129867280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_122
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 0
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33fd2b112f0419a30800000000000000
+      internalID: 4220225734246063923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_123
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c412b14952d58fe00800000000000000
+      internalID: 1078714526735212876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_124
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 0
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9679b290acb342ba0800000000000000
+      internalID: -6114696655139006615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_125
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e72443ec510d370800000000000000
+      internalID: 8345194084901748313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_126
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aba2a97777e373a0800000000000000
+      internalID: -6668732122877744220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceEvaderIco_127
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: effb26e6f3a7f65b0800000000000000
+      internalID: -5372941417576218626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SpaceEvaderIco_0: 8683539544435811830
+      SpaceEvaderIco_1: -2671518933087815742
+      SpaceEvaderIco_10: -8002984743264118910
+      SpaceEvaderIco_100: 2453305701344907079
+      SpaceEvaderIco_101: 3300413796326702581
+      SpaceEvaderIco_102: 5996338930249114828
+      SpaceEvaderIco_103: 6804477422650801941
+      SpaceEvaderIco_104: -3102913149694811948
+      SpaceEvaderIco_105: 954180404798075796
+      SpaceEvaderIco_106: 2838463609814371667
+      SpaceEvaderIco_107: -7796871498325275138
+      SpaceEvaderIco_108: 1939037205960883619
+      SpaceEvaderIco_109: -5750219107879222900
+      SpaceEvaderIco_11: -8936340885777991871
+      SpaceEvaderIco_110: -4309117943121597633
+      SpaceEvaderIco_111: 7877980364916034602
+      SpaceEvaderIco_112: 2051470584044064714
+      SpaceEvaderIco_113: 3899598246118196992
+      SpaceEvaderIco_114: -8526557371512836406
+      SpaceEvaderIco_115: -8004022172799199615
+      SpaceEvaderIco_116: -217125368899909499
+      SpaceEvaderIco_117: 1739016773022165817
+      SpaceEvaderIco_118: -4970509205567567422
+      SpaceEvaderIco_119: 2430922770961856898
+      SpaceEvaderIco_12: 739383902611699871
+      SpaceEvaderIco_120: 3787236916118252381
+      SpaceEvaderIco_121: 2655066192129867280
+      SpaceEvaderIco_122: 4220225734246063923
+      SpaceEvaderIco_123: 1078714526735212876
+      SpaceEvaderIco_124: -6114696655139006615
+      SpaceEvaderIco_125: 8345194084901748313
+      SpaceEvaderIco_126: -6668732122877744220
+      SpaceEvaderIco_127: -5372941417576218626
+      SpaceEvaderIco_13: -1050860115526076860
+      SpaceEvaderIco_14: 8046260975543018999
+      SpaceEvaderIco_15: 9204189634631316595
+      SpaceEvaderIco_16: 9190353639330904224
+      SpaceEvaderIco_17: -3264980600334696458
+      SpaceEvaderIco_18: 4835659983128559505
+      SpaceEvaderIco_19: -9140909720828715724
+      SpaceEvaderIco_2: -7165844709432192929
+      SpaceEvaderIco_20: 3706851090153678618
+      SpaceEvaderIco_21: 3496730434425498354
+      SpaceEvaderIco_22: 791892499220251194
+      SpaceEvaderIco_23: -644756518282779476
+      SpaceEvaderIco_24: 8134048010499465874
+      SpaceEvaderIco_25: -2246478440453849506
+      SpaceEvaderIco_26: 2745436804395033344
+      SpaceEvaderIco_27: 7218219860454613422
+      SpaceEvaderIco_28: -6349829068925653580
+      SpaceEvaderIco_29: 7297570931050310547
+      SpaceEvaderIco_3: 969345720027934120
+      SpaceEvaderIco_30: 8875709338558739874
+      SpaceEvaderIco_31: 5510179626256369347
+      SpaceEvaderIco_32: -3162663493178229327
+      SpaceEvaderIco_33: -3759184953646980556
+      SpaceEvaderIco_34: -5875337649054986578
+      SpaceEvaderIco_35: 283476551720851171
+      SpaceEvaderIco_36: 7644274879444384614
+      SpaceEvaderIco_37: 7125983634776303557
+      SpaceEvaderIco_38: 408213594890326110
+      SpaceEvaderIco_39: -2586539263765489457
+      SpaceEvaderIco_4: -5674845624037817343
+      SpaceEvaderIco_40: 8219572826368220093
+      SpaceEvaderIco_41: -3440163412085696950
+      SpaceEvaderIco_42: -5676936718955605899
+      SpaceEvaderIco_43: -7210431319885153988
+      SpaceEvaderIco_44: 4232286870465036198
+      SpaceEvaderIco_45: -7557755963934402019
+      SpaceEvaderIco_46: -8551039270358482919
+      SpaceEvaderIco_47: 9157238188458875012
+      SpaceEvaderIco_48: -476398106054241043
+      SpaceEvaderIco_49: -5853890333527133060
+      SpaceEvaderIco_5: 2992664809779742395
+      SpaceEvaderIco_50: 5292185863055060381
+      SpaceEvaderIco_51: -6544828310798462669
+      SpaceEvaderIco_52: 427693236722231884
+      SpaceEvaderIco_53: 2431005110561465203
+      SpaceEvaderIco_54: 1122384238792768525
+      SpaceEvaderIco_55: 3844711845681397925
+      SpaceEvaderIco_56: 4982981238967892056
+      SpaceEvaderIco_57: -5334785266721058090
+      SpaceEvaderIco_58: 4547159697747174079
+      SpaceEvaderIco_59: 985426851294085525
+      SpaceEvaderIco_6: -3873014833906387241
+      SpaceEvaderIco_60: -673970890806287638
+      SpaceEvaderIco_61: 5411895469549797935
+      SpaceEvaderIco_62: 5211161803038301479
+      SpaceEvaderIco_63: -6585173412879777436
+      SpaceEvaderIco_64: 1718018604651186938
+      SpaceEvaderIco_65: 8838605120672692161
+      SpaceEvaderIco_66: 784646110622763358
+      SpaceEvaderIco_67: -7949571367250379892
+      SpaceEvaderIco_68: -3935975889330580344
+      SpaceEvaderIco_69: -5719784268179985502
+      SpaceEvaderIco_7: -6708919546432975175
+      SpaceEvaderIco_70: -2221444235099822482
+      SpaceEvaderIco_71: 1235214666334813348
+      SpaceEvaderIco_72: -2761410777963086936
+      SpaceEvaderIco_73: -3592159593318116794
+      SpaceEvaderIco_74: -6574995196445596756
+      SpaceEvaderIco_75: -2454076480350991463
+      SpaceEvaderIco_76: 8681293092105160011
+      SpaceEvaderIco_77: -602699735377302986
+      SpaceEvaderIco_78: 5414604060001514190
+      SpaceEvaderIco_79: 6487375822830657684
+      SpaceEvaderIco_8: -4351365809999654672
+      SpaceEvaderIco_80: 805962822137572828
+      SpaceEvaderIco_81: -1298320058711494910
+      SpaceEvaderIco_82: 4997032363746728942
+      SpaceEvaderIco_83: -1182785063733512450
+      SpaceEvaderIco_84: -5000671171928888685
+      SpaceEvaderIco_85: -5853937610551836393
+      SpaceEvaderIco_86: 8326660306217014562
+      SpaceEvaderIco_87: -2141957424450476485
+      SpaceEvaderIco_88: -5786011338792228643
+      SpaceEvaderIco_89: 1622869425269284191
+      SpaceEvaderIco_9: 6338296094604744970
+      SpaceEvaderIco_90: -4308307375284569939
+      SpaceEvaderIco_91: 1393351532641103165
+      SpaceEvaderIco_92: -3335451796983894491
+      SpaceEvaderIco_93: -2376448738806759754
+      SpaceEvaderIco_94: -5488751746633129549
+      SpaceEvaderIco_95: 4547202376617494576
+      SpaceEvaderIco_96: -5779094247880661754
+      SpaceEvaderIco_97: 8668207477623114103
+      SpaceEvaderIco_98: 8731778599215498841
+      SpaceEvaderIco_99: 83014185968235171
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
