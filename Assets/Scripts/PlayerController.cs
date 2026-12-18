@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private PauseMenu pauseMenu;
 
+    [SerializeField] private float keyboardThrust = 10f;
+    [SerializeField] private float turnSpeed = 10f;
+
     [Header("Score & UI")]
     public float scoreMultiplier = 10f;
     public int highScore = 0;
@@ -44,8 +47,39 @@ public class PlayerController : MonoBehaviour
     private AudioSource boostAudioSource;
     public  AudioMixerGroup sfxMixerGroup;
 
+    private InputActionMap playerMap;
+    private InputAction moveAction;
+    private Vector2 moveInput;
+    private Vector2 mouseWorldPos;
+
+    private enum ControlMode { None, Keyboard, Mouse }
+    private ControlMode activeMode = ControlMode.None;
+    private bool wasKeyboardHeld = false;
+
     private bool isBoosting = false;
     private bool isBraking = false;
+
+    private void OnEnable()
+    {
+        moveAction?.Enable();
+    }
+
+    private void OnDisable()
+    {
+        moveAction?.Disable();
+        activeMode = ControlMode.None;
+        wasKeyboardHeld = false;
+    }
+
+    private void Awake()
+    {
+        InputActionMap sourceMap = InputSystem.actions?.FindActionMap("Player");
+        if (sourceMap != null)
+        {
+            playerMap = sourceMap.Clone();
+            moveAction = playerMap.FindAction("Move");
+        }
+    }
 
     void Start()
     {
@@ -75,12 +109,89 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            UpdateEngineAudio();
+            BoostPlayer();
+            BlinkText(highScoreText, 2f);
+            return;
+        }
+
+        moveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
+        bool keyboardHeld = moveInput.sqrMagnitude > 0.01f;
+        bool mouseHeld = Mouse.current != null && Mouse.current.rightButton.isPressed;
+
+        bool keyboardJustPressed = keyboardHeld && !wasKeyboardHeld;
+        bool mouseJustPressed = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
+        wasKeyboardHeld = keyboardHeld;
+
+        if (keyboardJustPressed)
+            activeMode = ControlMode.Keyboard;
+        else if (mouseJustPressed)
+            activeMode = ControlMode.Mouse;
+
+        if (activeMode == ControlMode.Keyboard && !keyboardHeld)
+            activeMode = mouseHeld ? ControlMode.Mouse : ControlMode.None;
+        else if (activeMode == ControlMode.Mouse && !mouseHeld)
+            activeMode = keyboardHeld ? ControlMode.Keyboard : ControlMode.None;
+
+        if (activeMode == ControlMode.Mouse && mainCamera != null && Mouse.current != null)
+            mouseWorldPos = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+
         UpdateScore();
-        MovePlayer();
+        UpdateEngineAudio();
         BoostPlayer();
         BrakeForce();
         ApplyPhysics();
         BlinkText(highScoreText, 2f);
+    }
+
+    private void FixedUpdate()
+    {
+
+        if (activeMode == ControlMode.Keyboard)
+        {
+            rb.AddForce(moveInput * keyboardThrust);
+
+            float targetAngle = Mathf.Atan2(moveInput.y, moveInput.x) * Mathf.Rad2Deg - 90f;
+            rb.MoveRotation(Mathf.LerpAngle(rb.rotation, targetAngle, turnSpeed * Time.fixedDeltaTime));
+        }
+        else if (activeMode == ControlMode.Mouse)
+        {
+            Vector2 toMouse = mouseWorldPos - rb.position;
+            if (toMouse.sqrMagnitude > 0.01f)
+            {
+                Vector2 direction = toMouse.normalized;
+                float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+                rb.MoveRotation(targetAngle);
+                rb.AddForce(direction * thrustForce);
+            }
+        }
+
+    }
+
+    void UpdateEngineAudio()
+    {
+        if (Time.timeScale == 0f)
+        {
+            if (engineAudioSource.isPlaying) engineAudioSource.Pause();
+            return;
+        }
+
+        bool isMoving = activeMode != ControlMode.None;
+
+        if (isMoving && !isBoosting)
+        {
+            if (!engineAudioSource.isPlaying && engineSfx != null)
+            {
+                engineAudioSource.UnPause();
+                if (!engineAudioSource.isPlaying) engineAudioSource.Play();
+            }
+        }
+        else
+        {
+            if (engineAudioSource.isPlaying) engineAudioSource.Stop();
+        }
     }
 
     void UpdateScore()
