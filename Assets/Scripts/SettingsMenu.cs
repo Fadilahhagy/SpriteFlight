@@ -75,12 +75,19 @@ public class SettingsMenu : MonoBehaviour
         ApplyBgmVolume(savedBgm);
         ApplySfxVolume(savedSfx);
 
-        SetupDisplaySettings();
-
         bgmSlider.RegisterValueChangedCallback(OnBgmChanged);
         sfxSlider.RegisterValueChangedCallback(OnSfxChanged);
         if (backButton != null) backButton.clicked += BackButton;
         if (closeButton != null) closeButton.clicked += CloseButton;
+        #if UNITY_WEBGL
+                if (displayModeRadioGroup != null)
+                    displayModeRadioGroup.style.display = DisplayStyle.None;
+
+                if (resolutionDropdown != null)
+                    resolutionDropdown.style.display = DisplayStyle.None;
+        #else
+        SetupDisplaySettings();
+        #endif
     }
 
     private void SetupDisplaySettings()

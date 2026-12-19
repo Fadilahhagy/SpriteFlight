@@ -17,7 +17,7 @@ public class TimeStopController : MonoBehaviour
     [SerializeField] private float cooldownDuration = 12f;
     [SerializeField] private float expandDuration = 1f;
     [SerializeField] private float shrinkDuration = 1f;
-    [SerializeField] private float maxRadius = 2.2f;
+    [SerializeField] private float maxRadius = 2.8f;
 
     [Header("Audio")]
     [SerializeField] private AudioSource sfxAudioSource;

@@ -63,7 +63,6 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-
         Time.timeScale = 1f;
 
         VisualElement root = uiDocument.rootVisualElement;
@@ -113,15 +112,29 @@ public class MainMenu : MonoBehaviour
         ApplyBgmVolume(savedBgm);
         ApplySfxVolume(savedSfx);
 
+#if UNITY_WEBGL
+        if (displayModeRadioGroup != null)
+            displayModeRadioGroup.style.display = DisplayStyle.None;
+
+        if (resolutionDropdown != null)
+            resolutionDropdown.style.display = DisplayStyle.None;
+#else
         SetupDisplaySettings();
+#endif
 
         if (startGameButton != null) startGameButton.clicked += StartGame;
         if (settingButton != null) settingButton.clicked += OpenSettings;
         if (backButton != null) backButton.clicked += CloseSettings;
         if (closeButton != null) closeButton.clicked += CloseSettings;
-        if (exitButton != null) exitButton.clicked += ExitGame;
+        if (exitButton != null)
+        {
+#if UNITY_WEBGL
+            exitButton.style.display = DisplayStyle.None;
+#else
+            exitButton.clicked += ExitGame;
+#endif
+        }
 
-        gameLabel = root.Q<Label>("GameLabel") ?? root.Q<Label>("MenuLabel");
         if (gameLabel != null)
         {
             originalTitle = string.IsNullOrEmpty(gameLabel.text) ? "SPACE EVADER" : gameLabel.text;
@@ -134,6 +147,7 @@ public class MainMenu : MonoBehaviour
             versionLabel.text = $"v{Application.version}";
         }
     }
+
 
     void Update()
     {
